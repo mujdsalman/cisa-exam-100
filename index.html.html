@@ -1,0 +1,2803 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>امتحان ISACA الرسمي - 100 سؤال</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #1a237e 0%, #311b92 100%);
+            color: #333;
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            padding: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+        .header {
+            text-align: center;
+            border-bottom: 3px solid #673ab7;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        .header h1 {
+            color: #311b92;
+            margin: 0 0 10px 0;
+            font-size: 28px;
+        }
+        .header h2 {
+            color: #673ab7;
+            margin: 0;
+            font-size: 20px;
+            font-weight: normal;
+        }
+        .timer-container {
+            background: linear-gradient(to right, #e3f2fd, #f3e5f5);
+            padding: 15px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            border: 2px solid #5e35b1;
+        }
+        .timer {
+            font-size: 32px;
+            font-weight: bold;
+            color: #d81b60;
+            font-family: 'Courier New', monospace;
+        }
+        .timer-controls button {
+            background: #5e35b1;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+        .timer-controls button:hover {
+            background: #4527a0;
+        }
+        .timer-controls button:disabled {
+            background: #b39ddb;
+            cursor: not-allowed;
+        }
+        .question-card {
+            background: #f5f5f5;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-right: 6px solid #673ab7;
+            transition: 0.3s;
+            position: relative;
+        }
+        .question-card.active {
+            background: #e8eaf6;
+            box-shadow: 0 5px 15px rgba(103, 58, 183, 0.2);
+        }
+        .question-number {
+            background: #5e35b1;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 18px;
+            position: absolute;
+            top: -15px;
+            right: -15px;
+        }
+        .question-text {
+            font-size: 18px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            color: #222;
+            font-weight: 500;
+        }
+        .options {
+            margin: 20px 0;
+        }
+        .option {
+            background: white;
+            padding: 15px;
+            margin-bottom: 12px;
+            border-radius: 10px;
+            border: 2px solid #ddd;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            font-size: 16px;
+        }
+        .option:hover {
+            border-color: #9c27b0;
+            background: #f9f9f9;
+        }
+        .option.selected {
+            border-color: #673ab7;
+            background: #e8eaf6;
+        }
+        .option.correct {
+            border-color: #4caf50;
+            background: #e8f5e9;
+        }
+        .option.incorrect {
+            border-color: #f44336;
+            background: #ffebee;
+        }
+        .option input {
+            margin-left: 10px;
+            transform: scale(1.2);
+        }
+        .answer-feedback {
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+        .answer-feedback.show {
+            display: block;
+        }
+        .feedback-correct {
+            background: #e8f5e9;
+            border-right: 5px solid #4caf50;
+            color: #2e7d32;
+        }
+        .feedback-incorrect {
+            background: #ffebee;
+            border-right: 5px solid #f44336;
+            color: #c62828;
+        }
+        .explanation {
+            margin-top: 10px;
+            font-size: 16px;
+            line-height: 1.5;
+        }
+        .translate-btn {
+            background: #2196f3;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            margin-top: 10px;
+            transition: 0.3s;
+        }
+        .translate-btn:hover {
+            background: #0d8bf2;
+        }
+        .arabic-text {
+            display: none;
+            margin-top: 15px;
+            padding: 15px;
+            background: #e1f5fe;
+            border-radius: 8px;
+            border-right: 4px solid #03a9f4;
+            font-size: 16px;
+            line-height: 1.6;
+            color: #01579b;
+        }
+        .arabic-text.show {
+            display: block;
+        }
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        .nav-btn {
+            background: #5e35b1;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+        .nav-btn:hover {
+            background: #4527a0;
+        }
+        .nav-btn:disabled {
+            background: #b39ddb;
+            cursor: not-allowed;
+        }
+        .submit-btn {
+            background: #d81b60;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: bold;
+            display: block;
+            margin: 30px auto;
+            transition: 0.3s;
+        }
+        .submit-btn:hover {
+            background: #ad1457;
+        }
+        .results {
+            display: none;
+            text-align: center;
+            padding: 40px;
+            background: linear-gradient(135deg, #e3f2fd 0%, #f3e5f5 100%);
+            border-radius: 20px;
+            margin-top: 30px;
+            animation: fadeIn 1s;
+        }
+        .results.show {
+            display: block;
+        }
+        .results h2 {
+            color: #311b92;
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+        .score {
+            font-size: 72px;
+            font-weight: bold;
+            color: #5e35b1;
+            margin: 20px 0;
+        }
+        .pass {
+            color: #4caf50;
+        }
+        .fail {
+            color: #f44336;
+        }
+        .results-details {
+            margin-top: 30px;
+            font-size: 18px;
+            color: #555;
+        }
+        .progress-bar {
+            height: 10px;
+            background: #ddd;
+            border-radius: 5px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(to right, #4caf50, #8bc34a);
+            width: 0%;
+            transition: width 1s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            .timer {
+                font-size: 24px;
+            }
+            .question-text {
+                font-size: 16px;
+            }
+            .option {
+                padding: 12px;
+                font-size: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>✍️ امتحان ISACA الرسمي (CISA نموذج)</h1>
+            <h2>100 سؤال اختيار من متعدد | مهلة: 4 ساعات | درجة النجاح: 80%</h2>
+        </div>
+
+        <div class="timer-container">
+            <div>
+                <div style="font-size: 18px; color: #5e35b1;">⏰ الوقت المتبقي:</div>
+                <div class="timer" id="timer">04:00:00</div>
+            </div>
+            <div class="timer-controls">
+                <button id="pauseBtn">⏸ إيقاف مؤقت (1/ساعة)</button>
+                <button id="resumeBtn" disabled>▶ استئناف</button>
+            </div>
+        </div>
+
+        <div id="questionsContainer">
+            <!-- الأسئلة تُحمّل ديناميكياً -->
+        </div>
+
+        <div class="navigation">
+            <button class="nav-btn" id="prevBtn">← السابق</button>
+            <button class="nav-btn" id="nextBtn">التالي →</button>
+        </div>
+
+        <button class="submit-btn" id="submitBtn">✅ إنهاء الامتحان وعرض النتيجة</button>
+
+        <div class="results" id="resultsContainer">
+            <h2>🎯 النتيجة النهائية</h2>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="score" id="finalScore">0%</div>
+            <h3 id="passFailText"></h3>
+            <div class="results-details">
+                <p>✅ الإجابات الصحيحة: <span id="correctCount">0</span></p>
+                <p>❌ الإجابات الخاطئة: <span id="incorrectCount">0</span></p>
+                <p>➖ الأسئلة غير المجابة: <span id="unansweredCount">0</span></p>
+                <p>⏱ الوقت المستغرق: <span id="timeTaken">--:--:--</span></p>
+            </div>
+            <button class="nav-btn" onclick="window.location.reload()" style="margin-top: 20px;">🔄 إعادة الامتحان</button>
+        </div>
+    </div>
+
+    <script>
+        // بيانات الامتحان الكاملة مع جميع الأسئلة
+        const examData = {
+            title: "Exam A - 100 Questions",
+            timeLimit: 4 * 60 * 60, // 4 ساعات بالثواني
+            passMark: 80,
+            questions: [
+                {
+                    id: 1,
+                    question: "IS management has decided to rewrite a legacy customer relations system using fourth generation languages (4GLs). Which of the following risks is MOST often associated with system development using 4GLs?",
+                    options: [
+                        "A) Inadequate screen/report design facilities",
+                        "B) Complex programming language subsets",
+                        "C) Lack of portability across operating systems",
+                        "D) Inability to perform data-intensive operations"
+                    ],
+                    correctAnswer: 3,
+                    explanation: "4GLs are usually not suitable for data-intensive operations. They are mainly used for graphic user interface (GUI) design or as simple query/report generators.",
+                    arabic: {
+                        question: "قررت إدارة نظم المعلومات إعادة كتابة نظام علاقات العملاء القديم باستخدام لغات الجيل الرابع (4GLs). أي من المخاطر التالية يرتبط في الغالب بتطوير النظام باستخدام 4GLs؟",
+                        options: [
+                            "أ) مرافق غير كافية لتصميم الشاشات/التقارير",
+                            "ب) مجموعات فرعية معقدة للغة البرمجة",
+                            "ج) عدم القدرة على النقل عبر أنظمة التشغيل",
+                            "د) عدم القدرة على تنفيذ العمليات المكثفة البيانات"
+                        ],
+                        explanation: "عادةً لا تكون لغات الجيل الرابع مناسبة للعمليات المكثفة البيانات. تُستخدم في المقام الأول لتصميم واجهة المستخدم الرسومية (GUI) أو كأدوات بسيطة لإنشاء الاستعلامات/التقارير."
+                    }
+                },
+                {
+                    id: 2,
+                    question: "Which of the following would be the BEST method for ensuring that critical fields in a master record have been updated properly?",
+                    options: [
+                        "A) Field checks",
+                        "B) Control totals",
+                        "C) Reasonableness checks",
+                        "D) A before-and-after maintenance report"
+                    ],
+                    correctAnswer: 3,
+                    explanation: "A before-and-after maintenance report is the best method, as it provides the most positive verification that the updates were executed correctly.",
+                    arabic: {
+                        question: "أي من الطرق التالية ستكون الأفضل لضمان تحديث الحقول الحرجة في السجل الرئيسي بشكل صحيح؟",
+                        options: [
+                            "أ) فحوص الحقول",
+                            "ب) الإجماليات الرقابية",
+                            "ج) فحوص المعقولية",
+                            "د) تقرير صيانة قبل وبعد"
+                        ],
+                        explanation: "تقرير الصيانة قبل وبعد هو الأفضل، حيث يوفر التحقق الإيجابي الأكبر من أن التحديثات تم تنفيذها بشكل صحيح."
+                    }
+                },
+                {
+                    id: 3,
+                    question: "Which of the following is a dynamic analysis tool for testing software modules?",
+                    options: [
+                        "A) Blackbox test",
+                        "B) Desk checking",
+                        "C) Structured walk-through",
+                        "D) Design and code"
+                    ],
+                    correctAnswer: 0,
+                    explanation: "A blackbox test is a dynamic analysis tool that tests software modules by examining the behavior of the software without knowledge of its internal workings.",
+                    arabic: {
+                        question: "أي مما يلي هو أداة تحليل ديناميكي لاختبار وحدات البرمجيات؟",
+                        options: [
+                            "أ) اختبار الصندوق الأسود",
+                            "ب) التدقيق المكتبي",
+                            "ج) المراجعة المنظمة",
+                            "د) التصميم والترميز"
+                        ],
+                        explanation: "اختبار الصندوق الأسود هو أداة تحليل ديناميكي تختبر وحدات البرمجيات من خلال فحص سلوك البرنامج دون معرفة آلية عمله الداخلية."
+                    }
+                },
+                {
+                    id: 4,
+                    question: "Which of the following is MOST likely to result from a business process reengineering (BPR) project?",
+                    options: [
+                        "A) An increased number of people using technology",
+                        "B) Significant cost savings, through a reduction in the complexity of information technology",
+                        "C) Weaker organizational structures and less accountability",
+                        "D) Increased information protection (IP) risk will increase"
+                    ],
+                    correctAnswer: 0,
+                    explanation: "A BPR project often leads to an increased number of people using technology, which can raise concerns about technology adoption and its implications.",
+                    arabic: {
+                        question: "أي مما يلي هو الأرجح أن ينتج عن مشروع إعادة هندسة العمليات التجارية (BPR)؟",
+                        options: [
+                            "أ) زيادة عدد الأشخاص الذين يستخدمون التكنولوجيا",
+                            "ب) توفير كبير في التكاليف، من خلال تقليل تعقيد تكنولوجيا المعلومات",
+                            "ج) هياكل تنظيمية أضعف ومساءلة أقل",
+                            "د) زيادة مخاطر حماية المعلومات"
+                        ],
+                        explanation: "غالباً ما يؤدي مشروع إعادة هندسة العمليات التجارية إلى زيادة عدد الأشخاص الذين يستخدمون التكنولوجيا، مما يثير مخاوف بشأن تبني التكنولوجيا وتداعياتها."
+                    }
+                },
+                {
+                    id: 5,
+                    question: "Which of the following devices extends the network and has the capacity to store frames and act as a storage and forward device?",
+                    options: [
+                        "A) Router",
+                        "B) Bridge",
+                        "C) Repeater",
+                        "D) Gateway"
+                    ],
+                    correctAnswer: 1,
+                    explanation: "A bridge connects two separate networks to form a logical network and has the capability to store frames and act as a storage-and-forward device.",
+                    arabic: {
+                        question: "أي من الأجهزة التالية يوسع الشبكة ولديه القدرة على تخزين الإطارات والعمل كجهاز تخزين وإعادة توجيه؟",
+                        options: [
+                            "أ) الموجه",
+                            "ب) الجسر",
+                            "ج) المعيد",
+                            "د) البوابة"
+                        ],
+                        explanation: "يربط الجسر بين شبكتين منفصلتين لتشكيل شبكة منطقية وله القدرة على تخزين الإطارات والعمل كجهاز تخزين وإعادة توجيه."
+                    }
+                },
+                {
+                    id: 6,
+                    question: "Which of the following is a benefit of using callback devices?",
+                    options: [
+                        "A) Provide an audit trail",
+                        "B) Can be used in a switchboard environment",
+                        "C) Permit unlimited user mobility",
+                        "D) Allow call forwarding"
+                    ],
+                    correctAnswer: 0,
+                    explanation: "A callback feature logs all authorized and unauthorized access attempts, allowing for follow-up and review of potential breaches.",
+                    arabic: {
+                        question: "أي مما يلي هو فائدة لاستخدام أجهزة الاتصال العكسي؟",
+                        options: [
+                            "أ) توفير سجل تدقيق",
+                            "ب) يمكن استخدامها في بيئة سنترال هاتف",
+                            "ج) تسمح بحرية غير محدودة للمستخدم",
+                            "د) تسمح بإعادة توجيه المكالمات"
+                        ],
+                        explanation: "تسجل ميزة الاتصال العكسي جميع محاولات الوصول المصرح بها وغير المصرح بها، مما يسمح بمتابعة ومراجعة الاختراقات المحتملة."
+                    }
+                },
+                {
+                    id: 7,
+                    question: "A call-back system requires that a user with an ID and password call a remote server through a dial-up line. The server then disconnects and:",
+                    options: [
+                        "A) Dials back to the user machine based on the user ID and password using a telephone number from its database",
+                        "B) Dials back to the user machine based on the user ID and password using a telephone number provided by the user during this connection",
+                        "C) Waits for a redial back from the user machine for reconfirmation and then verifies the user ID and password using its database",
+                        "D) Waits for a redial back from the user machine for reconfirmation and then verifies the user ID and password using the sender's database"
+                    ],
+                    correctAnswer: 0,
+                    explanation: "A call-back system dials back to the user machine using a stored telephone number from its database after initial connection.",
+                    arabic: {
+                        question: "يتطلب نظام الاتصال العكسي أن يقوم مستخدم بمعرف وكلمة مرور بالاتصال بخادم بعيد عبر خط اتصال هاتفي. ثم يقوم الخادم بقطع الاتصال و:",
+                        options: [
+                            "أ) يتصل مرة أخرى بجهاز المستخدم بناءً على معرف المستخدم وكلمة المرور باستخدام رقم هاتف من قاعدته البياناتية",
+                            "ب) يتصل مرة أخرى بجهاز المستخدم بناءً على معرف المستخدم وكلمة المرور باستخدام رقم هاتف قدمه المستخدم أثناء هذا الاتصال",
+                            "ج) ينتظر إعادة الاتصال من جهاز المستخدم لإعادة التأكيد ثم يتحقق من معرف المستخدم وكلمة المرور باستخدام قاعدته البياناتية",
+                            "د) ينتظر إعادة الاتصال من جهاز المستخدم لإعادة التأكيد ثم يتحقق من معرف المستخدم وكلمة المرور باستخدام قاعدة بيانات المرسل"
+                        ],
+                        explanation: "يتصل نظام الاتصال العكسي مرة أخرى بجهاز المستخدم باستخدام رقم هاتف مخزن في قاعدته البياناتية بعد الاتصال الأولي."
+                    }
+                },
+                {
+                    id: 8,
+                    question: "Structured programming is BEST described as a technique that:",
+                    options: [
+                        "A) Provides knowledge of program functions to other programmers via peer reviews",
+                        "B) Reduces the maintenance time of programs by the use of small-scale program modules",
+                        "C) Makes the readable coding reflect as closely as possible the dynamic execution of the program",
+                        "D) Controls the coding and testing of the high-level functions of the program in the development process"
+                    ],
+                    correctAnswer: 1,
+                    explanation: "Structured programming emphasizes small, manageable modules, which are easier to maintain and debug.",
+                    arabic: {
+                        question: "يُوصف البرمجة المنظمة على أفضل وجه بأنها تقنية:",
+                        options: [
+                            "أ) توفر معرفة بوظائف البرنامج للمبرمجين الآخرين عبر مراجعات الأقران",
+                            "ب) تقلل وقت صيانة البرامج باستخدام وحدات برنامج صغيرة الحجم",
+                            "ج) تجعل الترميز المقروء يعكس قدر الإمكان التنفيذ الديناميكي للبرنامج",
+                            "د) تتحكم في ترميز واختبار الوظائف عالية المستوى للبرنامج في عملية التطوير"
+                        ],
+                        explanation: "تركز البرمجة المنظمة على الوحدات الصغيرة والقابلة للإدارة، والتي يسهل صيانتها وتصحيحها."
+                    }
+                },
+                {
+                    id: 9,
+                    question: "Which of the following data validation edits is effective in detecting transposition and transcription errors?",
+                    options: [
+                        "A) Range check",
+                        "B) Check digit",
+                        "C) Validity check",
+                        "D) Duplicate check"
+                    ],
+                    correctAnswer: 1,
+                    explanation: "A check digit is a numeric value appended to data, calculated mathematically, and helps detect errors such as transposition or transcription.",
+                    arabic: {
+                        question: "أي من عمليات تحرير التحقق من صحة البيانات التالية فعال في اكتشاف أخطاء النقل والنسخ؟",
+                        options: [
+                            "أ) فحص النطاق",
+                            "ب) رقم التحقق",
+                            "ج) فحص الصلاحية",
+                            "د) فحص التكرار"
+                        ],
+                        explanation: "رقم التحقق هو قيمة رقمية تُلحق بالبيانات، تُحسب رياضيًا، وتساعد في اكتشاف الأخطاء مثل النقل أو النسخ."
+                    }
+                },
+                {
+                    id: 10,
+                    question: "An offsite information processing facility with electrical wiring, air conditioning, and flooring, but no computer or communications equipment is a:",
+                    options: [
+                        "A) Cold site",
+                        "B) Warm site",
+                        "C) Dial-up site",
+                        "D) Duplicate processing facility"
+                    ],
+                    correctAnswer: 0,
+                    explanation: "A cold site is prepared to receive equipment but does not have any components installed ahead of need.",
+                    arabic: {
+                        question: "منشأة معالجة معلومات خارج الموقع بها أسلاك كهربائية وتكييف هواء وأرضيات، ولكن بدون أجهزة كمبيوتر أو معدات اتصالات هي:",
+                        options: [
+                            "أ) موقع بارد",
+                            "ب) موقع دافئ",
+                            "ج) موقع اتصال هاتفي",
+                            "د) منشأة معالجة مكررة"
+                        ],
+                        explanation: "الموقع البارد مُجهز لاستقبال المعدات ولكن لا توجد به أي مكونات مثبتة مسبقًا قبل الحاجة."
+                    }
+                },
+                {
+                    id: 11,
+                    question: "A number of system failures are occurring when corrections to previously detected errors are resubmitted for acceptance testing. This would indicate that the maintenance team is probably not adequately performing which of the following types of testing?",
+                    options: [
+                        "A) Unit testing",
+                        "B) Integration testing",
+                        "C) Design walk-throughs",
+                        "D) Configuration management"
+                    ],
+                    correctAnswer: 1,
+                    explanation: "A common issue in system maintenance is that quick corrections lead to insufficient testing, particularly in integration testing. Integration testing ensures that all components of a system work together correctly.",
+                    arabic: {
+                        question: "يحدث عدد من فشل النظام عند إعادة تقديم التصحيحات للأخطاء المكتشفة سابقًا لاختبار القبول. هذا يشير إلى أن فريق الصيانة ربما لا يقوم بشكل كافٍ بأي من أنواع الاختبارات التالية؟",
+                        options: [
+                            "أ) اختبار الوحدة",
+                            "ب) اختبار التكامل",
+                            "ج) مراجعات التصميم",
+                            "د) إدارة التكوين"
+                        ],
+                        explanation: "قضية شائعة في صيانة النظام هي أن التصحيحات السريعة تؤدي إلى اختبار غير كافٍ، خاصة في اختبار التكامل. يضمن اختبار التكامل أن جميع مكونات النظام تعمل معًا بشكل صحيح."
+                    }
+                },
+                {
+                    id: 12,
+                    question: "In an EDI process, the device which transmits and receives electronic documents is the:",
+                    options: [
+                        "A) Communications handler",
+                        "B) EDI translator",
+                        "C) Application interface",
+                        "D) EDI interface"
+                    ],
+                    correctAnswer: 0,
+                    explanation: "The communications handler is responsible for transmitting and receiving electronic documents between trading partners and networks.",
+                    arabic: {
+                        question: "في عملية التبادل الإلكتروني للبيانات، الجهاز الذي ينقل ويستقبل المستندات الإلكترونية هو:",
+                        options: [
+                            "أ) معالج الاتصالات",
+                            "ب) مترجم التبادل الإلكتروني للبيانات",
+                            "ج) واجهة التطبيق",
+                            "د) واجهة التبادل الإلكتروني للبيانات"
+                        ],
+                        explanation: "معالج الاتصالات مسؤول عن نقل واستقبال المستندات الإلكترونية بين الشركاء التجاريين والشبكات."
+                    }
+                },
+                {
+                    id: 13,
+                    question: "The MOST significant level of effort for business continuity planning (BCP) generally is required during the:",
+                    options: [
+                        "A) Testing stage",
+                        "B) Evaluation stage",
+                        "C) Maintenance stage",
+                        "D) Early stages of planning"
+                    ],
+                    correctAnswer: 3,
+                    explanation: "The most effort in BCP typically occurs during the early stages of planning, where the framework and resources are established.",
+                    arabic: {
+                        question: "يُطلب المستوى الأكثر أهمية من الجهد لتخطيط استمرارية الأعمال بشكل عام خلال:",
+                        options: [
+                            "أ) مرحلة الاختبار",
+                            "ب) مرحلة التقييم",
+                            "ج) مرحلة الصيانة",
+                            "د) المراحل المبكرة من التخطيط"
+                        ],
+                        explanation: "يحدث معظم الجهد في تخطيط استمرارية الأعمال عادةً خلال المراحل المبكرة من التخطيط، حيث يتم إنشاء الإطار والموارد."
+                    }
+                },
+                {
+                    id: 14,
+                    question: "Which of the following network configuration options contains a direct link between any two host machines?",
+                    options: [
+                        "A) Bus",
+                        "B) Ring",
+                        "C) Star",
+                        "D) Completely connected (mesh)"
+                    ],
+                    correctAnswer: 3,
+                    explanation: "A completely connected (mesh) configuration allows for a direct link between any two host machines, ensuring redundancy and reliability.",
+                    arabic: {
+                        question: "أي من خيارات تكوين الشبكة التالية يحتوي على رابط مباشر بين أي جهازي مضيف؟",
+                        options: [
+                            "أ) الناقل",
+                            "ب) الحلقة",
+                            "ج) النجم",
+                            "د) متصل بالكامل (شبكة)"
+                        ],
+                        explanation: "يسمح التكوين المتصل بالكامل (الشبكة) برابط مباشر بين أي جهازي مضيف، مما يضمن التكرار والموثوقية."
+                    }
+                },
+                {
+                    id: 15,
+                    question: "Which of the following types of data validation editing checks is used to determine if a field contains data, and not zeros or blanks?",
+                    options: [
+                        "A) Check digit",
+                        "B) Existence check",
+                        "C) Completeness check",
+                        "D) Reasonableness check"
+                    ],
+                    correctAnswer: 2,
+                    explanation: "A completeness check verifies that a field contains actual data, excluding blanks or zeros.",
+                    arabic: {
+                        question: "أي من أنواع فحوص تحرير التحقق من صحة البيانات التالية يُستخدم لتحديد ما إذا كان الحقل يحتوي على بيانات، وليس أصفارًا أو فراغات؟",
+                        options: [
+                            "أ) رقم التحقق",
+                            "ب) فحص الوجود",
+                            "ج) فحص الاكتمال",
+                            "د) فحص المعقولية"
+                        ],
+                        explanation: "يتحقق فحص الاكتمال من أن الحقل يحتوي على بيانات فعلية، باستثناء الفراغات أو الأصفار."
+                    }
+                },
+                {
+                    id: 16,
+                    question: "Which of the following tests is an IS auditor performing when a sample of programs is selected to determine if the source and object versions are the same?",
+                    options: [
+                        "A) A substantive test of program library controls",
+                        "B) A compliance test of program library controls",
+                        "C) A compliance test of the program compiler controls",
+                        "D) A substantive test of the program compiler controls"
+                    ],
+                    correctAnswer: 1,
+                    explanation: "A compliance test checks whether controls are operating as designed. In this case, verifying if source and object code versions match.",
+                    arabic: {
+                        question: "أي من الاختبارات التالية يقوم بها مدقق نظم المعلومات عند اختيار عينة من البرامج لتحديد ما إذا كانت إصدارات المصدر والكائن هي نفسها؟",
+                        options: [
+                            "أ) اختبار موضوعي لضوابط مكتبة البرنامج",
+                            "ب) اختبار الامتثال لضوابط مكتبة البرنامج",
+                            "ج) اختبار الامتثال لضوابط مترجم البرنامج",
+                            "د) اختبار موضوعي لضوابط مترجم البرنامج"
+                        ],
+                        explanation: "يتحقق اختبار الامتثال مما إذا كانت الضوابط تعمل كما هو مصمم. في هذه الحالة، التحقق مما إذا كانت إصدارات شفرة المصدر والكائن متطابقة."
+                    }
+                },
+                {
+                    id: 17,
+                    question: "A data administrator is responsible for:",
+                    options: [
+                        "A) Maintaining database system software",
+                        "B) Defining data elements, data names and their relationship",
+                        "C) Developing physical database structures",
+                        "D) Developing data dictionary system software"
+                    ],
+                    correctAnswer: 1,
+                    explanation: "The primary role of a data administrator includes defining data elements, names, and their relationships.",
+                    arabic: {
+                        question: "مسؤول البيانات مسؤول عن:",
+                        options: [
+                            "أ) صيانة برنامج نظام قاعدة البيانات",
+                            "ب) تعريف عناصر البيانات وأسماء البيانات وعلاقتها",
+                            "ج) تطوير هياكل قاعدة البيانات المادية",
+                            "د) تطوير برنامج نظام القاموس البياناتي"
+                        ],
+                        explanation: "تتضمن الدور الأساسي لمسؤول البيانات تعريف عناصر البيانات والأسماء وعلاقاتها."
+                    }
+                },
+                {
+                    id: 18,
+                    question: "A database administrator is responsible for:",
+                    options: [
+                        "A) Defining data ownership",
+                        "B) Establishing operational standards for the data dictionary",
+                        "C) Creating the logical and physical database",
+                        "D) Establishing ground rules for ensuring data integrity and security"
+                    ],
+                    correctAnswer: 2,
+                    explanation: "The DBA's key responsibility is to create and manage the logical and physical structure of the database.",
+                    arabic: {
+                        question: "مسؤول قاعدة البيانات مسؤول عن:",
+                        options: [
+                            "أ) تعريف ملكية البيانات",
+                            "ب) وضع المعايير التشغيلية للقاموس البياناتي",
+                            "ج) إنشاء قاعدة البيانات المنطقية والمادية",
+                            "د) وضع القواعد الأساسية لضمان سلامة وأمن البيانات"
+                        ],
+                        explanation: "المسؤولية الأساسية لمسؤول قاعدة البيانات هي إنشاء وإدارة الهيكل المنطقي والمادي لقاعدة البيانات."
+                    }
+                },
+                {
+                    id: 19,
+                    question: "An IS auditor reviewing the key roles and responsibilities of the database administrator (DBA) is LEAST likely to expect the job description of the DBA to include:",
+                    options: [
+                        "A) Defining the conceptual schema",
+                        "B) Defining security and integrity checks",
+                        "C) Liaising with users in developing data model",
+                        "D) Mapping data model with the internal schema"
+                    ],
+                    correctAnswer: 3,
+                    explanation: "Mapping the data model to the internal schema is rarely the responsibility of a DBA, as this could compromise data independence.",
+                    arabic: {
+                        question: "من غير المرجح أن يتوقع مدقق نظم المعلومات الذي يراجع الأدوار والمسؤوليات الرئيسية لمسؤول قاعدة البيانات أن تتضمن وصف الوظيفة ما يلي:",
+                        options: [
+                            "أ) تعريف المخطط المفاهيمي",
+                            "ب) تعريف فحوص الأمن والسلامة",
+                            "ج) الاتصال بالمستخدمين في تطوير نموذج البيانات",
+                            "د) تعيين نموذج البيانات مع المخطط الداخلي"
+                        ],
+                        explanation: "نادرًا ما تكون مهمة تعيين نموذج البيانات إلى المخطط الداخلي من مسؤوليات مسؤول قاعدة البيانات، لأن ذلك قد يعرض استقلالية البيانات للخطر."
+                    }
+                },
+                {
+                    id: 20,
+                    question: "To affix a digital signature to a message, the sender must first create a message digest by applying a cryptographic hashing algorithm against:",
+                    options: [
+                        "A) The entire message and thereafter enciphering the message digest using the sender's private key",
+                        "B) Any arbitrary part of the message and thereafter enciphering the message digest using the sender's private key",
+                        "C) The entire message and thereafter enciphering the message using the sender's private key",
+                        "D) The entire message and thereafter enciphering the message along with the message digest using the sender's private key"
+                    ],
+                    correctAnswer: 0,
+                    explanation: "To create a digital signature, the sender first generates a message digest of the entire message, which is then encrypted using the sender's private key.",
+                    arabic: {
+                        question: "لإرفاق توقيع رقمي برسالة، يجب على المرسل أولاً إنشاء ملخص رسالة بتطبيق خوارزمية تجزئة تشفيرية على:",
+                        options: [
+                            "أ) الرسالة بأكملها ثم تشفير ملخص الرسالة باستخدام المفتاح الخاص للمرسل",
+                            "ب) أي جزء عشوائي من الرسالة ثم تشفير ملخص الرسالة باستخدام المفتاح الخاص للمرسل",
+                            "ج) الرسالة بأكملها ثم تشفير الرسالة باستخدام المفتاح الخاص للمرسل",
+                            "د) الرسالة بأكملها ثم تشفير الرسالة مع ملخص الرسالة باستخدام المفتاح الخاص للمرسل"
+                        ],
+                        explanation: "لإنشاء توقيع رقمي، ينشئ المرسل أولاً ملخص رسالة للرسالة بأكملها، والذي يتم تشفيره بعد ذلك باستخدام المفتاح الخاص للمرسل."
+                    }
+                },
+                {
+                    id: 21,
+                    question: "A sequence of bits appended to a digital document that is used to secure an e-mail sent through the Internet is called a:",
+                    options: [
+                        "A) Digest signature",
+                        "B) Electronic signature",
+                        "C) Digital signature",
+                        "D) Hash signature"
+                    ],
+                    correctAnswer: 2,
+                    explanation: "A digital signature is created using a cryptographic algorithm to provide authenticity and integrity to a digital document.",
+                    arabic: {
+                        question: "تسلسل بتات يُلحق بمستند رقمي يُستخدم لتأمين بريد إلكتروني مرسل عبر الإنترنت يُسمى:",
+                        options: [
+                            "أ) توقيع الملخص",
+                            "ب) توقيع إلكتروني",
+                            "ج) توقيع رقمي",
+                            "د) توقيع تجزئة"
+                        ],
+                        explanation: "يتم إنشاء التوقيع الرقمي باستخدام خوارزمية تشفيرية لتوفير الأصالة والسلامة للمستند الرقمي."
+                    }
+                },
+                {
+                    id: 22,
+                    question: "A critical function of a firewall is to act as a:",
+                    options: [
+                        "A) Special router that connects the Internet to a LAN",
+                        "B) Device for preventing authorized users from accessing the LAN",
+                        "C) Server used to connect authorized users to private trusted network resources",
+                        "D) Proxy server to increase the speed of access to authorized users"
+                    ],
+                    correctAnswer: 1,
+                    explanation: "Firewalls are designed to protect private networks from unauthorized access, filtering incoming and outgoing traffic.",
+                    arabic: {
+                        question: "وظيفة حرجة لجدار الحماية هي العمل كـ:",
+                        options: [
+                            "أ) موجه خاص يربط الإنترنت بشبكة محلية",
+                            "ب) جهاز يمنع المستخدمين غير المصرح لهم من الوصول إلى الشبكة المحلية",
+                            "ج) خادم يُستخدم لتوصيل المستخدمين المصرح لهم بموارد الشبكة الموثوقة الخاصة",
+                            "د) خادم وكيل لزيادة سرعة الوصول للمستخدمين المصرح لهم"
+                        ],
+                        explanation: "تم تصميم جدران الحماية لحماية الشبكات الخاصة من الوصول غير المصرح به، وتصفية حركة المرور الواردة والصادرة."
+                    }
+                },
+                {
+                    id: 23,
+                    question: "Which of the following hardware devices relieves the central computer from performing network control, format conversion and message handling tasks?",
+                    options: [
+                        "A) Spool",
+                        "B) Cluster controller",
+                        "C) Protocol converter",
+                        "D) Front end processor"
+                    ],
+                    correctAnswer: 3,
+                    explanation: "A front-end processor manages communications and relieves the central computer from handling message formatting and control.",
+                    arabic: {
+                        question: "أي من الأجهزة المادية التالية يخفف عبء التحكم في الشبكة وتحويل التنسيق ومعالجة الرسائل عن الكمبيوتر المركزي؟",
+                        options: [
+                            "أ) التخزين المؤقت",
+                            "ب) متحكم الكتلة",
+                            "ج) محول البروتوكول",
+                            "د) المعالج الأمامي"
+                        ],
+                        explanation: "يدير المعالج الأمامي الاتصالات ويخفف عبء معالجة تنسيق الرسائل والتحكم عنها عن الكمبيوتر المركزي."
+                    }
+                },
+                {
+                    id: 24,
+                    question: "The use of a GANTT chart can:",
+                    options: [
+                        "A) Aid in scheduling project tasks",
+                        "B) Determine project checkpoints",
+                        "C) Ensure documentation standards",
+                        "D) Direct the post-implementation review"
+                    ],
+                    correctAnswer: 0,
+                    explanation: "A GANTT chart is primarily used for scheduling tasks in a project, visually representing timelines and progress.",
+                    arabic: {
+                        question: "يمكن استخدام مخطط جانت أن:",
+                        options: [
+                            "أ) يساعد في جدولة مهام المشروع",
+                            "ب) يحدد نقاط فحص المشروع",
+                            "ج) يضمن معايير التوثيق",
+                            "د) يوجه مراجعة ما بعد التنفيذ"
+                        ],
+                        explanation: "يُستخدم مخطط جانت بشكل أساسي لجدولة المهام في المشروع، وتمثيل الجداول الزمنية والتقدم بصريًا."
+                    }
+                },
+                {
+                    id: 25,
+                    question: "Which of the following translates e-mail formats from one network to another so that the message can travel through all the networks?",
+                    options: [
+                        "A) Gateway",
+                        "B) Protocol converter",
+                        "C) Front-end communication processor",
+                        "D) Concentrator/multiplexor"
+                    ],
+                    correctAnswer: 0,
+                    explanation: "A gateway connects different networks and translates data formats, allowing messages to be transmitted between diverse network architectures.",
+                    arabic: {
+                        question: "أي مما يلي يترجم تنسيقات البريد الإلكتروني من شبكة إلى أخرى حتى يمكن للرسالة الانتقال عبر جميع الشبكات؟",
+                        options: [
+                            "أ) البوابة",
+                            "ب) محول البروتوكول",
+                            "ج) معالج الاتصالات الأمامي",
+                            "د) المركز/المضاعف"
+                        ],
+                        explanation: "تربط البوابة بين شبكات مختلفة وتترجم تنسيقات البيانات، مما يسمح بنقل الرسائل بين بنيات الشبكة المتنوعة."
+                    }
+                },
+                {
+                    id: 26,
+                    question: "Which of the following BEST describes the necessary documentation for an enterprise product reengineering (EPR) software installation?",
+                    options: [
+                        "A) Specific developments only",
+                        "B) Business requirements only",
+                        "C) All phases of the installation must be documented",
+                        "D) No need to develop a customer-specific documentation"
+                    ],
+                    correctAnswer: 2,
+                    explanation: "Comprehensive documentation covering all phases of the EPR software installation is essential to ensure quality and compliance.",
+                    arabic: {
+                        question: "أي مما يلي يصف بشكل أفضل التوثيق الضروري لتثبيت برنامج إعادة هندسة منتج المؤسسة؟",
+                        options: [
+                            "أ) التطورات المحددة فقط",
+                            "ب) متطلبات الأعمال فقط",
+                            "ج) يجب توثيق جميع مراحل التثبيت",
+                            "د) لا حاجة لتطوير توثيق خاص بالعميل"
+                        ],
+                        explanation: "التوثيق الشامل الذي يغطي جميع مراحل تثبيت برنامج إعادة هندسة منتج المؤسسة ضروري لضمان الجودة والامتثال."
+                    }
+                },
+                {
+                    id: 27,
+                    question: "A hub is a device that connects:",
+                    options: [
+                        "A) Two LANs using different protocols",
+                        "B) A LAN with a WAN",
+                        "C) A LAN with a metropolitan area network (MAN)",
+                        "D) Two segments of a single LAN"
+                    ],
+                    correctAnswer: 3,
+                    explanation: "A hub operates at the physical layer and connects multiple segments of the same LAN.",
+                    arabic: {
+                        question: "الموزع هو جهاز يربط:",
+                        options: [
+                            "أ) شبكتين محليتين باستخدام بروتوكولات مختلفة",
+                            "ب) شبكة محلية مع شبكة واسعة",
+                            "ج) شبكة محلية مع شبكة منطقة حضرية",
+                            "د) قطعتين من شبكة محلية واحدة"
+                        ],
+                        explanation: "يعمل الموزع على الطبقة المادية ويربط عدة أجزاء من نفس الشبكة المحلية."
+                    }
+                },
+                {
+                    id: 28,
+                    question: "A LAN administrator normally would be restricted from:",
+                    options: [
+                        "A) Having end-user responsibilities",
+                        "B) Reporting to the end-user manager",
+                        "C) Having programming responsibilities",
+                        "D) Being responsible for LAN security administration"
+                    ],
+                    correctAnswer: 2,
+                    explanation: "A LAN administrator typically focuses on network management and support, while programming tasks are usually assigned to developers.",
+                    arabic: {
+                        question: "عادةً ما يُمنع مسؤول الشبكة المحلية من:",
+                        options: [
+                            "أ) تحمل مسؤوليات المستخدم النهائي",
+                            "ب) الإبلاغ لمدير المستخدم النهائي",
+                            "ج) تحمل مسؤوليات البرمجة",
+                            "د) المسؤولية عن إدارة أمن الشبكة المحلية"
+                        ],
+                        explanation: "يركز مسؤول الشبكة المحلية عادةً على إدارة الشبكة والدعم، بينما تُخصص مهام البرمجة للمطورين."
+                    }
+                },
+                {
+                    id: 29,
+                    question: "Which of the following is a telecommunication device that translates data from digital form to analog form and back to digital?",
+                    options: [
+                        "A) Multiplexer",
+                        "B) Modem",
+                        "C) Protocol converter",
+                        "D) Concentrator"
+                    ],
+                    correctAnswer: 1,
+                    explanation: "A modem (modulator-demodulator) converts digital signals to analog for transmission over telephone lines and vice versa.",
+                    arabic: {
+                        question: "أي مما يلي هو جهاز اتصالات يترجم البيانات من الشكل الرقمي إلى التناظري والعكس؟",
+                        options: [
+                            "أ) المضاعف",
+                            "ب) المودم",
+                            "ج) محول البروتوكول",
+                            "د) المركز"
+                        ],
+                        explanation: "يحول المودم (المعدل-المزيل للتعديل) الإشارات الرقمية إلى تناظرية للإرسال عبر خطوط الهاتف والعكس."
+                    }
+                },
+                {
+                    id: 30,
+                    question: "Which of the following systems-based approaches would a financial processing company employ to monitor spending patterns to identify abnormal patterns and report them?",
+                    options: [
+                        "A) A neural network",
+                        "B) Database management software",
+                        "C) Management information systems",
+                        "D) Computer assisted audit techniques"
+                    ],
+                    correctAnswer: 0,
+                    explanation: "Neural networks are capable of learning and identifying patterns in data, making them effective for monitoring and reporting anomalies.",
+                    arabic: {
+                        question: "أي من النهج القائمة على الأنظمة التالية ستستخدمها شركة معالجة مالية لمراقبة أنماط الإنفاق لتحديد الأنماط غير الطبيعية والإبلاغ عنها؟",
+                        options: [
+                            "أ) شبكة عصبية",
+                            "ب) برنامج إدارة قاعدة البيانات",
+                            "ج) أنظمة معلومات الإدارة",
+                            "د) تقنيات التدقيق بمساعدة الكمبيوتر"
+                        ],
+                        explanation: "الشبكات العصبية قادرة على تعلم وتحديد الأنماط في البيانات، مما يجعلها فعالة لمراقبة الأنماط غير الطبيعية والإبلاغ عنها."
+                    }
+                },
+                {
+                    id: 31,
+                    question: "A hardware control that helps to detect errors when data are communicated from one computer to another is known as a:",
+                    options: [
+                        "A) Duplicate check",
+                        "B) Table lookup",
+                        "C) Validity check",
+                        "D) Parity check"
+                    ],
+                    correctAnswer: 3,
+                    explanation: "A parity check adds an extra bit to a data item to indicate whether the total number of 1-bits is odd or even, helping to detect errors.",
+                    arabic: {
+                        question: "التحكم المادي الذي يساعد في اكتشاف الأخطاء عند نقل البيانات من كمبيوتر إلى آخر يُعرف باسم:",
+                        options: [
+                            "أ) فحص التكرار",
+                            "ب) البحث في الجدول",
+                            "ج) فحص الصلاحية",
+                            "د) فحص التكافؤ"
+                        ],
+                        explanation: "يضيف فحص التكافؤ بتًا إضافيًا لعنصر البيانات للإشارة إلى ما إذا كان العدد الإجمالي لبتات 1 فرديًا أم زوجيًا، مما يساعد في اكتشاف الأخطاء."
+                    }
+                },
+                {
+                    id: 32,
+                    question: "For which of the following applications would rapid recovery be MOST crucial?",
+                    options: [
+                        "A) Point-of-sale system",
+                        "B) Corporate planning",
+                        "C) Regulatory reporting",
+                        "D) Departmental chargeback"
+                    ],
+                    correctAnswer: 0,
+                    explanation: "A point-of-sale system is critical for real-time transactions and inventory management. Downtime can directly affect revenue.",
+                    arabic: {
+                        question: "أي من التطبيقات التالية يكون الاسترداد السريع فيها بالغ الأهمية؟",
+                        options: [
+                            "أ) نظام نقاط البيع",
+                            "ب) التخطيط المؤسسي",
+                            "ج) التقارير التنظيمية",
+                            "د) تحصيل التكاليف الإدارية"
+                        ],
+                        explanation: "نظام نقاط البيع بالغ الأهمية للمعاملات الفورية وإدارة المخزون. يمكن أن يؤثر التوقف مباشرة على الإيرادات."
+                    }
+                },
+                {
+                    id: 33,
+                    question: "The initial step in establishing an information security program is the:",
+                    options: [
+                        "A) Development and implementation of an information security standards manual",
+                        "B) Performance of a comprehensive security control review by the IS auditor",
+                        "C) Adoption of a corporate information security policy statement",
+                        "D) Purchase of security access control software"
+                    ],
+                    correctAnswer: 2,
+                    explanation: "The adoption of a corporate information security policy statement provides a framework and demonstrates management's commitment.",
+                    arabic: {
+                        question: "الخطوة الأولية في إنشاء برنامج أمن المعلومات هي:",
+                        options: [
+                            "أ) تطوير وتنفيذ دليل معايير أمن المعلومات",
+                            "ب) إجراء مراجعة شاملة لضوابط الأمن بواسطة مدقق نظم المعلومات",
+                            "ج) اعتماد بيان سياسة أمن معلومات المؤسسة",
+                            "د) شراء برنامج تحكم وصول الأمن"
+                        ],
+                        explanation: "يوفر اعتماد بيان سياسة أمن معلومات المؤسسة إطارًا ويُظهر التزام الإدارة."
+                    }
+                },
+                {
+                    id: 34,
+                    question: "A malicious code that changes itself with each file it infects is called a:",
+                    options: [
+                        "A) Logic bomb",
+                        "B) Stealth virus",
+                        "C) Trojan horse",
+                        "D) Polymorphic virus"
+                    ],
+                    correctAnswer: 3,
+                    explanation: "A polymorphic virus can modify its code with each infection, making it difficult for antivirus software to detect.",
+                    arabic: {
+                        question: "الكود الخبيث الذي يغير نفسه مع كل ملف يصيبه يُسمى:",
+                        options: [
+                            "أ) قنبلة منطقية",
+                            "ب) فيروس خفي",
+                            "ج) حصان طروادة",
+                            "د) فيروس متعدد الأشكال"
+                        ],
+                        explanation: "يمكن للفيروس متعدد الأشكال تعديل شفرته مع كل إصابة، مما يجعل من الصعب على برامج مكافحة الفيروسات اكتشافه."
+                    }
+                },
+                {
+                    id: 35,
+                    question: "Which of the following is a continuity plan test that uses actual resources to simulate a system crash to cost-effectively obtain evidence about the plan's effectiveness?",
+                    options: [
+                        "A) Paper test",
+                        "B) Post test",
+                        "C) Preparedness test",
+                        "D) Walk-through"
+                    ],
+                    correctAnswer: 2,
+                    explanation: "A preparedness test is a scaled-back version of a full test, using real resources to simulate a disaster scenario.",
+                    arabic: {
+                        question: "أي مما يلي هو اختبار خطة الاستمرارية الذي يستخدم موارد فعلية لمحاكاة تعطل النظام للحصول على دليل فعال من حيث التكلفة حول فعالية الخطة؟",
+                        options: [
+                            "أ) اختبار ورقي",
+                            "ب) اختبار لاحق",
+                            "ج) اختبار الاستعداد",
+                            "د) المراجعة"
+                        ],
+                        explanation: "اختبار الاستعداد هو نسخة مخفضة من الاختبار الكامل، يستخدم موارد حقيقية لمحاكاة سيناريو كارثة."
+                    }
+                },
+                {
+                    id: 36,
+                    question: "An organization having a number of offices across a wide geographical area has developed a disaster recovery plan (DRP). Using actual resources, which of the following is the MOST cost-effective test of the DRP?",
+                    options: [
+                        "A) Full operational test",
+                        "B) Preparedness test",
+                        "C) Paper test",
+                        "D) Regression test"
+                    ],
+                    correctAnswer: 1,
+                    explanation: "A preparedness test evaluates the readiness of each location's operations for disaster recovery, making it cost-effective.",
+                    arabic: {
+                        question: "طورت مؤسسة لديها عدد من المكاتب عبر منطقة جغرافية واسعة خطة التعافي من الكوارث. باستخدام موارد فعلية، أي مما يلي هو الاختبار الأكثر فعالية من حيث التكلفة لخطة التعافي من الكوارث؟",
+                        options: [
+                            "أ) اختبار تشغيلي كامل",
+                            "ب) اختبار الاستعداد",
+                            "ج) اختبار ورقي",
+                            "د) اختبار التراجع"
+                        ],
+                        explanation: "يُقيم اختبار الاستعداد جاهزية عمليات كل موقع للتعافي من الكوارث، مما يجعله فعالاً من حيث التكلفة."
+                    }
+                },
+                {
+                    id: 37,
+                    question: "The IS auditor learns that when equipment was brought into the data center by a vendor, the emergency power shutoff switch was accidentally pressed and the UPS was engaged. Which of the following audit recommendations should the IS auditor suggest?",
+                    options: [
+                        "A) Relocate the shut-off switch",
+                        "B) Install protective covers",
+                        "C) Escort visitors",
+                        "D) Log environmental failures"
+                    ],
+                    correctAnswer: 1,
+                    explanation: "Installing protective covers over critical switches can prevent accidental activation while still allowing access when needed.",
+                    arabic: {
+                        question: "علم مدقق نظم المعلومات أنه عندما أحضر مورد معدات إلى مركز البيانات، تم الضغط عن طريق الخطأ على مفتاح إيقاف الطاقة الطارئ وتم تفعيل نظام إمداد الطاقة غير المنقطع. أي من توصيات التدقيق التالية يجب أن يقترحها مدقق نظم المعلومات؟",
+                        options: [
+                            "أ) نقل مفتاح الإيقاف",
+                            "ب) تركيب أغطية واقية",
+                            "ج) مرافقة الزوار",
+                            "د) تسجيل فشل البيئة"
+                        ],
+                        explanation: "يمكن أن تمنع تركيب الأغطية الواقية على المفاتيح الحركة التنشيط العرضي مع السماح بالوصول عند الحاجة."
+                    }
+                },
+                {
+                    id: 38,
+                    question: "Company.com has contracted with an external consulting firm to implement a commercial financial system to replace its existing in-house developed system. In reviewing the proposed development approach, which of the following would be of GREATEST concern?",
+                    options: [
+                        "A) Acceptance testing is to be managed by users",
+                        "B) A quality plan is not part of the contracted deliverables",
+                        "C) Not all business functions will be available on initial implementation",
+                        "D) Prototyping is being used to confirm that the system meets business requirements"
+                    ],
+                    correctAnswer: 1,
+                    explanation: "A comprehensive quality plan is essential to ensure the development process meets standards and all phases are thoroughly managed.",
+                    arabic: {
+                        question: "عقدت Company.com مع شركة استشارية خارجية لتنفيذ نظام مالي تجاري ليحل محل نظامها المطور داخليًا. عند مراجعة نهج التطوير المقترح، أي مما يلي سيكون مصدر قلق أكبر؟",
+                        options: [
+                            "أ) اختبار القبول ستديره المستخدمين",
+                            "ب) خطة الجودة ليست جزءًا من المخرجات التعاقدية",
+                            "ج) لن تكون جميع وظائف الأعمال متاحة في التنفيذ الأولي",
+                            "د) يتم استخدام النماذج الأولية للتأكد من أن النظام يلبي متطلبات الأعمال"
+                        ],
+                        explanation: "خطة الجودة الشاملة ضرورية لضمان أن عملية التطوير تفي بالمعايير وأن جميع المراحل تُدار بشكل شامل."
+                    }
+                },
+                {
+                    id: 39,
+                    question: "In a public key infrastructure (PKI), the authority responsible for the identification and authentication of an applicant for a digital certificate (i.e., certificate subjects) is the:",
+                    options: [
+                        "A) Registration authority (RA)",
+                        "B) Issuing certification authority (CA)",
+                        "C) Subject CA",
+                        "D) Policy management authority"
+                    ],
+                    correctAnswer: 0,
+                    explanation: "The RA is responsible for verifying the identity of certificate applicants before issuing digital certificates.",
+                    arabic: {
+                        question: "في البنية التحتية للمفاتيح العامة، السلطة المسؤولة عن تحديد هوية ومصادقة مقدم طلب الشهادة الرقمية هي:",
+                        options: [
+                            "أ) سلطة التسجيل",
+                            "ب) سلطة إصدار الشهادات",
+                            "ج) سلطة الشهادات للموضوع",
+                            "د) سلطة إدارة السياسات"
+                        ],
+                        explanation: "سلطة التسجيل مسؤولة عن التحقق من هوية مقدمي طلبات الشهادات قبل إصدار الشهادات الرقمية."
+                    }
+                },
+                {
+                    id: 40,
+                    question: "Which of the following is a data validation edit and control?",
+                    options: [
+                        "A) Hash totals",
+                        "B) Reasonableness checks",
+                        "C) Online access controls",
+                        "D) Before and after image reporting"
+                    ],
+                    correctAnswer: 1,
+                    explanation: "Reasonableness checks are used to validate data by ensuring that it meets predetermined criteria.",
+                    arabic: {
+                        question: "أي مما يلي هو تحرير ورقابة للتحقق من صحة البيانات؟",
+                        options: [
+                            "أ) المجاميع التجزئية",
+                            "ب) فحوص المعقولية",
+                            "ج) ضوابط الوصول عبر الإنترنت",
+                            "د) تقارير الصورة قبل وبعد"
+                        ],
+                        explanation: "تُستخدم فحوص المعقولية للتحقق من صحة البيانات من خلال التأكد من أنها تلبي معايير محددة مسبقًا."
+                    }
+                },
+                {
+                    id: 41,
+                    question: "A control that detects transmission errors by appending calculated bits onto the end of each segment of data is known as a:",
+                    options: [
+                        "A) Reasonableness check",
+                        "B) Parity check",
+                        "C) Redundancy check",
+                        "D) Check digits"
+                    ],
+                    correctAnswer: 2,
+                    explanation: "A redundancy check helps detect transmission errors by adding calculated bits to the end of data segments.",
+                    arabic: {
+                        question: "الرقابة التي تكتشف أخطاء الإرسال بإلحاق بتات محسوبة بنهاية كل جزء من البيانات تُعرف باسم:",
+                        options: [
+                            "أ) فحص المعقولية",
+                            "ب) فحص التكافؤ",
+                            "ج) فحص التكرار",
+                            "د) أرقام التحقق"
+                        ],
+                        explanation: "يساعد فحص التكرار في اكتشاف أخطاء الإرسال بإضافة بتات محسوبة إلى نهاية أجزاء البيانات."
+                    }
+                },
+                {
+                    id: 42,
+                    question: "What is the primary objective of a control self-assessment (CSA) program?",
+                    options: [
+                        "A) Enhancement of the audit responsibility",
+                        "B) Elimination of the audit responsibility",
+                        "C) Replacement of the audit responsibility",
+                        "D) Integrity of the audit responsibility"
+                    ],
+                    correctAnswer: 0,
+                    explanation: "The primary goal of a CSA program is to enhance audit responsibilities by involving management and staff in assessing controls.",
+                    arabic: {
+                        question: "ما هو الهدف الرئيسي لبرنامج التقييم الذاتي للرقابة؟",
+                        options: [
+                            "أ) تعزيز مسؤولية التدقيق",
+                            "ب) إزالة مسؤولية التدقيق",
+                            "ج) استبدال مسؤولية التدقيق",
+                            "د) نزاهة مسؤولية التدقيق"
+                        ],
+                        explanation: "الهدف الرئيسي لبرنامج التقييم الذاتي للرقابة هو تعزيز مسؤوليات التدقيق من خلال إشراك الإدارة والموظفين في تقييم الضوابط."
+                    }
+                },
+                {
+                    id: 43,
+                    question: "IS auditors are MOST likely to perform compliance tests of internal controls if, after their initial evaluation of the controls, they conclude that control risks are within the acceptable limits. True or false?",
+                    options: [
+                        "A) True",
+                        "B) False"
+                    ],
+                    correctAnswer: 0,
+                    explanation: "If IS auditors find that control risks are within acceptable limits, they are more likely to perform compliance tests.",
+                    arabic: {
+                        question: "من المرجح أن يقوم مدققو نظم المعلومات بإجراء اختبارات الامتثال للضوابط الداخلية إذا، بعد تقييمهم الأولي للضوابط، استنتجوا أن مخاطر الرقابة ضمن الحدود المقبولة. صحيح أم خطأ؟",
+                        options: [
+                            "أ) صحيح",
+                            "ب) خطأ"
+                        ],
+                        explanation: "إذا وجد مدققو نظم المعلومات أن مخاطر الرقابة ضمن الحدود المقبولة، فمن المرجح أن يقوموا بإجراء اختبارات الامتثال."
+                    }
+                },
+                {
+                    id: 44,
+                    question: "As compared to understanding an organization's IT process from evidence directly collected, how valuable are prior audit reports as evidence?",
+                    options: [
+                        "A) The same value",
+                        "B) Greater value",
+                        "C) Lesser value",
+                        "D) Prior audit reports are not relevant"
+                    ],
+                    correctAnswer: 2,
+                    explanation: "Prior audit reports are generally considered of lesser value because they may not reflect the current state of controls.",
+                    arabic: {
+                        question: "مقارنةً بفهم عملية تكنولوجيا المعلومات للمؤسسة من الأدلة المجمعة مباشرة، ما مدى قيمة تقارير التدقيق السابقة كأدلة؟",
+                        options: [
+                            "أ) نفس القيمة",
+                            "ب) قيمة أكبر",
+                            "ج) قيمة أقل",
+                            "د) تقارير التدقيق السابقة ليست ذات صلة"
+                        ],
+                        explanation: "تعتبر تقارير التدقيق السابقة عمومًا ذات قيمة أقل لأنها قد لا تعكس الحالة الحالية للضوابط."
+                    }
+                },
+                {
+                    id: 45,
+                    question: "What is the PRIMARY purpose of audit trails?",
+                    options: [
+                        "A) To document auditing efforts",
+                        "B) To correct data integrity errors",
+                        "C) To establish accountability and responsibility for processed transactions",
+                        "D) To prevent unauthorized access to data"
+                    ],
+                    correctAnswer: 2,
+                    explanation: "Audit trails are primarily used to establish accountability by tracking who processed transactions and when.",
+                    arabic: {
+                        question: "ما هو الغرض الأساسي من مسارات التدقيق؟",
+                        options: [
+                            "أ) توثيق جهود التدقيق",
+                            "ب) تصحيح أخطاء سلامة البيانات",
+                            "ج) إقامة المساءلة والمسؤولية عن المعاملات المعالجة",
+                            "د) منع الوصول غير المصرح به إلى البيانات"
+                        ],
+                        explanation: "تُستخدم مسارات التدقيق بشكل أساسي لإقامة المساءلة من خلال تتبع من قام بمعالجة المعاملات ومتى."
+                    }
+                },
+                {
+                    id: 46,
+                    question: "How does the process of systems auditing benefit from using a risk-based approach to audit planning?",
+                    options: [
+                        "A) Controls testing starts earlier",
+                        "B) Auditing resources are allocated to the areas of highest concern",
+                        "C) Auditing risk is reduced",
+                        "D) Controls testing is more thorough"
+                    ],
+                    correctAnswer: 1,
+                    explanation: "A risk-based approach ensures that auditing resources focus on the highest risk areas.",
+                    arabic: {
+                        question: "كيف تستفيد عملية تدقيق الأنظمة من استخدام نهج قائم على المخاطر لتخطيط التدقيق؟",
+                        options: [
+                            "أ) يبدأ اختبار الضوابط في وقت مبكر",
+                            "ب) تخصص موارد التدقيق للمناطق ذات الاهتمام الأعلى",
+                            "ج) تقل مخاطر التدقيق",
+                            "د) يكون اختبار الضوابط أكثر شمولاً"
+                        ],
+                        explanation: "يضمن النهج القائم على المخاطر تركيز موارد التدقيق على مناطق المخاطر الأعلى."
+                    }
+                },
+                {
+                    id: 47,
+                    question: "After an IS auditor has identified threats and potential impacts, the auditor should:",
+                    options: [
+                        "A) Identify and evaluate the existing controls",
+                        "B) Conduct a business impact analysis (BIA)",
+                        "C) Report on existing controls",
+                        "D) Propose new controls"
+                    ],
+                    correctAnswer: 0,
+                    explanation: "The next logical step after identifying threats is to assess the existing controls to determine their adequacy.",
+                    arabic: {
+                        question: "بعد أن يقوم مدقق نظم المعلومات بتحديد التهديدات والتأثيرات المحتملة، يجب على المدقق:",
+                        options: [
+                            "أ) تحديد وتقييم الضوابط الحالية",
+                            "ب) إجراء تحليل تأثير الأعمال",
+                            "ج) الإبلاغ عن الضوابط الحالية",
+                            "د) اقتراح ضوابط جديدة"
+                        ],
+                        explanation: "الخطوة المنطقية التالية بعد تحديد التهديدات هي تقييم الضوابط الحالية لتحديد مدى كفايتها."
+                    }
+                },
+                {
+                    id: 48,
+                    question: "The use of statistical sampling procedures helps minimize:",
+                    options: [
+                        "A) Detection risk",
+                        "B) Business risk",
+                        "C) Controls risk",
+                        "D) Compliance risk"
+                    ],
+                    correctAnswer: 0,
+                    explanation: "Statistical sampling reduces detection risk by allowing auditors to make inferences about the population based on a representative sample.",
+                    arabic: {
+                        question: "يساعد استخدام إجراءات أخذ العينات الإحصائية على تقليل:",
+                        options: [
+                            "أ) مخاطر الاكتشاف",
+                            "ب) مخاطر الأعمال",
+                            "ج) مخاطر الضوابط",
+                            "د) مخاطر الامتثال"
+                        ],
+                        explanation: "يقلل أخذ العينات الإحصائية من مخاطر الاكتشاف من خلال السماح للمدققين باستنتاجات حول المجتمع بناءً على عينة ممثلة."
+                    }
+                },
+                {
+                    id: 49,
+                    question: "What type of risk results when an IS auditor uses an inadequate test procedure and concludes that material errors do not exist when errors actually exist?",
+                    options: [
+                        "A) Business risk",
+                        "B) Detection risk",
+                        "C) Residual risk",
+                        "D) Inherent risk"
+                    ],
+                    correctAnswer: 1,
+                    explanation: "Detection risk occurs when an auditor fails to detect material misstatements due to ineffective testing.",
+                    arabic: {
+                        question: "ما نوع المخاطر التي تنتج عندما يستخدم مدقق نظم المعلومات إجراء اختبار غير كافٍ ويستنتج أن أخطاء مادية غير موجودة بينما توجد أخطاء بالفعل؟",
+                        options: [
+                            "أ) مخاطر الأعمال",
+                            "ب) مخاطر الاكتشاف",
+                            "ج) المخاطر المتبقية",
+                            "د) المخاطر المتأصلة"
+                        ],
+                        explanation: "تحدث مخاطر الاكتشاف عندما يفشل المدقق في اكتشاف أخطاء جوهرية بسبب اختبار غير فعال."
+                    }
+                },
+                {
+                    id: 50,
+                    question: "A primary benefit derived from an organization employing control self-assessment (CSA) techniques is that it can:",
+                    options: [
+                        "A) Identify high-risk areas that might need a detailed review later",
+                        "B) Reduce audit costs",
+                        "C) Reduce audit time",
+                        "D) Increase audit accuracy"
+                    ],
+                    correctAnswer: 0,
+                    explanation: "CSA techniques help organizations identify areas of high risk, allowing for targeted audits.",
+                    arabic: {
+                        question: "الفائدة الأساسية التي تستمدها المؤسسة من استخدام تقنيات التقييم الذاتي للرقابة هي أنها يمكن أن:",
+                        options: [
+                            "أ) تحدد مناطق عالية المخاطر قد تحتاج إلى مراجعة مفصلة لاحقًا",
+                            "ب) تقلل تكاليف التدقيق",
+                            "ج) تقلل وقت التدقيق",
+                            "د) تزيد دقة التدقيق"
+                        ],
+                        explanation: "تساعد تقنيات التقييم الذاتي للرقابة المؤسسات في تحديد مناطق عالية المخاطر، مما يسمح بإجراء تدقيق مستهدف."
+                    }
+                },
+                {
+                    id: 51,
+                    question: "What type of approach to the development of organizational policies is often driven by risk assessment?",
+                    options: [
+                        "A) Bottom-up",
+                        "B) Top-down",
+                        "C) Comprehensive",
+                        "D) Integrated"
+                    ],
+                    correctAnswer: 1,
+                    explanation: "A top-down approach is typically driven by risk assessments, ensuring that policies align with organizational goals.",
+                    arabic: {
+                        question: "ما نوع النهج لتطوير سياسات المؤسسة الذي يكون مدفوعًا غالبًا بتقييم المخاطر؟",
+                        options: [
+                            "أ) من أسفل إلى أعلى",
+                            "ب) من أعلى إلى أسفل",
+                            "ج) شامل",
+                            "د) متكامل"
+                        ],
+                        explanation: "عادةً ما يكون النهج من أعلى إلى أسفل مدفوعًا بتقييمات المخاطر، مما يضمن أن السياسات تتماشى مع أهداف المؤسسة."
+                    }
+                },
+                {
+                    id: 52,
+                    question: "Who is accountable for maintaining appropriate security measures over information assets?",
+                    options: [
+                        "A) Data and systems owners",
+                        "B) Data and systems users",
+                        "C) Data and systems custodians",
+                        "D) Data and systems auditors"
+                    ],
+                    correctAnswer: 0,
+                    explanation: "Data and systems owners are ultimately responsible for ensuring that adequate security measures are implemented.",
+                    arabic: {
+                        question: "من المسؤول عن الحفاظ على تدابير أمنية مناسبة على أصول المعلومات؟",
+                        options: [
+                            "أ) ملاك البيانات والأنظمة",
+                            "ب) مستخدمو البيانات والأنظمة",
+                            "ج) أمناء البيانات والأنظمة",
+                            "د) مدققي البيانات والأنظمة"
+                        ],
+                        explanation: "ملاك البيانات والأنظمة مسؤولون في النهاية عن ضمان تنفيذ تدابير أمنية كافية."
+                    }
+                },
+                {
+                    id: 53,
+                    question: "Proper segregation of duties prohibits a system analyst from performing quality-assurance functions. True or false?",
+                    options: [
+                        "A) True",
+                        "B) False"
+                    ],
+                    correctAnswer: 0,
+                    explanation: "Proper segregation of duties is essential to prevent conflicts of interest and ensure control.",
+                    arabic: {
+                        question: "يمنع الفصل السليم للمهام محلل النظام من أداء وظائف ضمان الجودة. صحيح أم خطأ؟",
+                        options: [
+                            "أ) صحيح",
+                            "ب) خطأ"
+                        ],
+                        explanation: "الفصل السليم للمهام ضروري لمنع تضارب المصالح وضمان الرقابة."
+                    }
+                },
+                {
+                    id: 54,
+                    question: "What should an IS auditor do if he or she observes that project-approval procedures do not exist?",
+                    options: [
+                        "A) Advise senior management to invest in project-management training for the staff",
+                        "B) Create project-approval procedures for future project implementations",
+                        "C) Assign project leaders",
+                        "D) Recommend to management that formal approval procedures be adopted and documented"
+                    ],
+                    correctAnswer: 3,
+                    explanation: "The IS auditor should recommend the establishment and documentation of formal project-approval procedures.",
+                    arabic: {
+                        question: "ماذا يجب أن يفعل مدقق نظم المعلومات إذا لاحظ أن إجراءات الموافقة على المشروع غير موجودة؟",
+                        options: [
+                            "أ) ينصح الإدارة العليا بالاستثمار في تدريب إدارة المشاريع للموظفين",
+                            "ب) ينشئ إجراءات الموافقة على المشروع لتنفيذات المشاريع المستقبلية",
+                            "ج) يعين قادة المشروع",
+                            "د) يوصي الإدارة باعتماد وتوثيق إجراءات الموافقة الرسمية"
+                        ],
+                        explanation: "يجب أن يوصي مدقق نظم المعلومات بإنشاء وتوثيق إجراءات الموافقة الرسمية على المشروع."
+                    }
+                },
+                {
+                    id: 55,
+                    question: "Who is ultimately accountable for the development of an IS security policy?",
+                    options: [
+                        "A) The board of directors",
+                        "B) Middle management",
+                        "C) Security administrators",
+                        "D) Network administrators"
+                    ],
+                    correctAnswer: 0,
+                    explanation: "The board of directors has ultimate accountability for the development and approval of IS security policies.",
+                    arabic: {
+                        question: "من المسؤول في النهاية عن تطوير سياسة أمن نظم المعلومات؟",
+                        options: [
+                            "أ) مجلس الإدارة",
+                            "ب) الإدارة الوسطى",
+                            "ج) مسؤولو الأمن",
+                            "د) مسؤولو الشبكة"
+                        ],
+                        explanation: "مجلس الإدارة مسؤول في النهاية عن تطوير واعتماد سياسات أمن نظم المعلومات."
+                    }
+                },
+                {
+                    id: 56,
+                    question: "Proper segregation of duties normally does not prohibit a LAN administrator from also having programming responsibilities. True or false?",
+                    options: [
+                        "A) True",
+                        "B) False"
+                    ],
+                    correctAnswer: 1,
+                    explanation: "Proper segregation of duties generally prohibits a LAN administrator from also having programming responsibilities.",
+                    arabic: {
+                        question: "عادةً لا يمنع الفصل السليم للمهام مسؤول الشبكة المحلية من تحمل مسؤوليات البرمجة أيضًا. صحيح أم خطأ؟",
+                        options: [
+                            "أ) صحيح",
+                            "ب) خطأ"
+                        ],
+                        explanation: "يمنع الفصل السليم للمهام عمومًا مسؤول الشبكة المحلية من تحمل مسؤوليات البرمجة أيضًا."
+                    }
+                },
+                {
+                    id: 57,
+                    question: "A core tenant of an IS strategy is that it must:",
+                    options: [
+                        "A) Be inexpensive",
+                        "B) Be protected as sensitive confidential information",
+                        "C) Protect information confidentiality, integrity, and availability",
+                        "D) Support the business objectives of the organization"
+                    ],
+                    correctAnswer: 3,
+                    explanation: "An effective IS strategy must align with and support the overall business objectives of the organization.",
+                    arabic: {
+                        question: "مبدأ أساسي من مبادئ استراتيجية نظم المعلومات هو أنها يجب أن:",
+                        options: [
+                            "أ) تكون غير مكلفة",
+                            "ب) تُحمى كمعلومات سرية حساسة",
+                            "ج) تحمي سرية وسلامة وتوافر المعلومات",
+                            "د) تدعم الأهداف التجارية للمؤسسة"
+                        ],
+                        explanation: "يجب أن تتماشى استراتيجية نظم المعلومات الفعالة مع أهداف المؤسسة التجارية الشاملة وتدعمها."
+                    }
+                },
+                {
+                    id: 58,
+                    question: "Batch control reconciliation is a _____________________ control for mitigating risk of inadequate segregation of duties.",
+                    options: [
+                        "A) Detective",
+                        "B) Corrective",
+                        "C) Preventative",
+                        "D) Compensatory"
+                    ],
+                    correctAnswer: 3,
+                    explanation: "Batch control reconciliation serves as a compensatory control, helping to mitigate risks arising from inadequate segregation of duties.",
+                    arabic: {
+                        question: "تسوية رقابة الدفعات هي رقابة _____________________ للتخفيف من مخاطر الفصل غير الكافي للمهام.",
+                        options: [
+                            "أ) كاشفة",
+                            "ب) تصحيحية",
+                            "ج) وقائية",
+                            "د) تعويضية"
+                        ],
+                        explanation: "تعمل تسوية رقابة الدفعات كرقابة تعويضية، تساعد في التخفيف من المخاطر الناشئة عن الفصل غير الكافي للمهام."
+                    }
+                },
+                {
+                    id: 59,
+                    question: "Key verification is one of the best controls for ensuring that:",
+                    options: [
+                        "A) Data is entered correctly",
+                        "B) Only authorized cryptographic keys are used",
+                        "C) Input is authorized",
+                        "D) Database indexing is performed properly"
+                    ],
+                    correctAnswer: 0,
+                    explanation: "Key verification processes help ensure the accuracy of data entry by validating correct information.",
+                    arabic: {
+                        question: "التحقق من المفتاح هو أحد أفضل الضوابط لضمان:",
+                        options: [
+                            "أ) إدخال البيانات بشكل صحيح",
+                            "ب) استخدام المفاتيح التشفيرية المصرح بها فقط",
+                            "ج) الإدخال مصرح به",
+                            "د) فهرسة قاعدة البيانات تتم بشكل صحيح"
+                        ],
+                        explanation: "تساعد عمليات التحقق من المفتاح في ضمان دقة إدخال البيانات من خلال التحقق من صحة المعلومات."
+                    }
+                },
+                {
+                    id: 60,
+                    question: "If senior management is not committed to strategic planning, how likely is it that a company's implementation of IT will be successful?",
+                    options: [
+                        "A) IT cannot be implemented if senior management is not committed to strategic planning",
+                        "B) More likely",
+                        "C) Less likely",
+                        "D) Strategic planning does not affect the success of a company's implementation of IT"
+                    ],
+                    correctAnswer: 2,
+                    explanation: "The lack of commitment from senior management to strategic planning makes successful IT implementation less likely.",
+                    arabic: {
+                        question: "إذا لم تكن الإدارة العليا ملتزمة بالتخطيط الاستراتيجي، فما مدى احتمالية نجاح تنفيذ الشركة لتكنولوجيا المعلومات؟",
+                        options: [
+                            "أ) لا يمكن تنفيذ تكنولوجيا المعلومات إذا لم تكن الإدارة العليا ملتزمة بالتخطيط الاستراتيجي",
+                            "ب) أكثر احتمالاً",
+                            "ج) أقل احتمالاً",
+                            "د) التخطيط الاستراتيجي لا يؤثر على نجاح تنفيذ الشركة لتكنولوجيا المعلومات"
+                        ],
+                        explanation: "يجعل عدم التزام الإدارة العليا بالتخطيط الاستراتيجي نجاح تنفيذ تكنولوجيا المعلومات أقل احتمالاً."
+                    }
+                },
+                {
+                    id: 61,
+                    question: "Which of the following could lead to an unintentional loss of confidentiality? Choose the BEST answer.",
+                    options: [
+                        "A) Lack of employee awareness of a company's information security policy",
+                        "B) Failure to comply with a company's information security policy",
+                        "C) A momentary lapse of reason",
+                        "D) Lack of security policy enforcement procedures"
+                    ],
+                    correctAnswer: 0,
+                    explanation: "Lack of employee awareness of a company's information security policy could lead to an unintentional loss of confidentiality.",
+                    arabic: {
+                        question: "أي مما يلي يمكن أن يؤدي إلى فقدان غير مقصود للسرية؟ اختر أفضل إجابة.",
+                        options: [
+                            "أ) نقص وعي الموظفين بسياسة أمن المعلومات للشركة",
+                            "ب) الفشل في الامتثال لسياسة أمن المعلومات للشركة",
+                            "ج) فشل لحظي في المنطق",
+                            "د) نقص إجراءات تنفيذ سياسة الأمن"
+                        ],
+                        explanation: "يمكن أن يؤدي نقص وعي الموظفين بسياسة أمن المعلومات للشركة إلى فقدان غير مقصود للسرية."
+                    }
+                },
+                {
+                    id: 62,
+                    question: "What topology provides the greatest redundancy of routes and the greatest network fault tolerance?",
+                    options: [
+                        "A) A star network topology",
+                        "B) A mesh network topology with packet forwarding enabled at each host",
+                        "C) A bus network topology",
+                        "D) A ring network topology"
+                    ],
+                    correctAnswer: 1,
+                    explanation: "A mesh network topology provides a point-to-point link between every network host. If each host is configured to route and forward communication, this topology provides the greatest redundancy.",
+                    arabic: {
+                        question: "أي طوبولوجيا توفر أكبر تكرار للمسارات وأكبر تحمل لأعطال الشبكة؟",
+                        options: [
+                            "أ) طوبولوجيا شبكة نجمية",
+                            "ب) طوبولوجيا شبكة متشابكة مع تمكين إعادة توجيه الحزم في كل مضيف",
+                            "ج) طوبولوجيا شبكة ناقل",
+                            "د) طوبولوجيا شبكة حلقية"
+                        ],
+                        explanation: "توفر طوبولوجيا الشبكة المتشابكة رابطًا من نقطة إلى نقطة بين كل مضيف شبكة. إذا تم تكوين كل مضيف لتوجيه وإعادة توجيه الاتصالات، توفر هذه الطوبولوجيا أكبر تكرار."
+                    }
+                },
+                {
+                    id: 63,
+                    question: "An IS auditor usually places more reliance on evidence directly collected. What is an example of such evidence?",
+                    options: [
+                        "A) Evidence collected through personal observation",
+                        "B) Evidence collected through systems logs provided by the organization's security administration",
+                        "C) Evidence collected through surveys collected from internal staff",
+                        "D) Evidence collected through transaction reports provided by the organization's IT administration"
+                    ],
+                    correctAnswer: 0,
+                    explanation: "An IS auditor usually places more reliance on evidence directly collected, such as through personal observation.",
+                    arabic: {
+                        question: "يعتمد مدقق نظم المعلومات عادةً بشكل أكبر على الأدلة المجمعة مباشرة. ما مثال على مثل هذه الأدلة؟",
+                        options: [
+                            "أ) الأدلة المجمعة من خلال الملاحظة الشخصية",
+                            "ب) الأدلة المجمعة من خلال سجلات النظام المقدمة من إدارة أمن المؤسسة",
+                            "ج) الأدلة المجمعة من خلال الاستبيانات المجمعة من الموظفين الداخليين",
+                            "د) الأدلة المجمعة من خلال تقارير المعاملات المقدمة من إدارة تكنولوجيا المعلومات للمؤسسة"
+                        ],
+                        explanation: "يعتمد مدقق نظم المعلومات عادةً بشكل أكبر على الأدلة المجمعة مباشرة، مثل تلك المجمعة من خلال الملاحظة الشخصية."
+                    }
+                },
+                {
+                    id: 64,
+                    question: "What kind of protocols does the OSI Transport Layer of the TCP/IP protocol suite provide to ensure reliable communication?",
+                    options: [
+                        "A) Nonconnection-oriented protocols",
+                        "B) Connection-oriented protocols",
+                        "C) Session-oriented protocols",
+                        "D) Nonsession-oriented protocols"
+                    ],
+                    correctAnswer: 1,
+                    explanation: "The transport layer of the TCP/IP protocol suite provides for connection-oriented protocols to ensure reliable communication.",
+                    arabic: {
+                        question: "ما نوع البروتوكولات التي توفرها طبقة النقل في مجموعة بروتوكول TCP/IP لضمان اتصال موثوق؟",
+                        options: [
+                            "أ) بروتوكولات غير موجهة للاتصال",
+                            "ب) بروتوكولات موجهة للاتصال",
+                            "ج) بروتوكولات موجهة للجلسة",
+                            "د) بروتوكولات غير موجهة للجلسة"
+                        ],
+                        explanation: "توفر طبقة النقل في مجموعة بروتوكول TCP/IP بروتوكولات موجهة للاتصال لضمان اتصال موثوق."
+                    }
+                },
+                {
+                    id: 65,
+                    question: "How is the time required for transaction processing review usually affected by properly implemented Electronic Data Interface (EDI)?",
+                    options: [
+                        "A) EDI usually decreases the time necessary for review",
+                        "B) EDI usually increases the time necessary for review",
+                        "C) Cannot be determined",
+                        "D) EDI does not affect the time necessary for review"
+                    ],
+                    correctAnswer: 0,
+                    explanation: "Electronic Data Interface (EDI) supports inter-vendor communication while decreasing the time necessary for review.",
+                    arabic: {
+                        question: "كيف يتأثر الوقت المطلوب لمراجعة معالجة المعاملات عادةً بالواجهة الإلكترونية للبيانات المنفذة بشكل صحيح؟",
+                        options: [
+                            "أ) تقلل الواجهة الإلكترونية للبيانات عادةً الوقت اللازم للمراجعة",
+                            "ب) تزيد الواجهة الإلكترونية للبيانات عادةً الوقت اللازم للمراجعة",
+                            "ج) لا يمكن تحديد ذلك",
+                            "د) لا تؤثر الواجهة الإلكترونية للبيانات على الوقت اللازم للمراجعة"
+                        ],
+                        explanation: "تدعم الواجهة الإلكترونية للبيانات الاتصال بين البائعين مع تقليل الوقت اللازم للمراجعة."
+                    }
+                },
+                {
+                    id: 66,
+                    question: "What would an IS auditor expect to find in the console log? Choose the BEST answer.",
+                    options: [
+                        "A) Evidence of password spoofing",
+                        "B) System errors",
+                        "C) Evidence of data copy activities",
+                        "D) Evidence of password sharing"
+                    ],
+                    correctAnswer: 1,
+                    explanation: "An IS auditor can expect to find system errors detailed in the console log.",
+                    arabic: {
+                        question: "ماذا يتوقع مدقق نظم المعلومات أن يجد في سجل وحدة التحكم؟ اختر أفضل إجابة.",
+                        options: [
+                            "أ) دليل على انتحال كلمة المرور",
+                            "ب) أخطاء النظام",
+                            "ج) دليل على أنشطة نسخ البيانات",
+                            "د) دليل على مشاركة كلمة المرور"
+                        ],
+                        explanation: "يمكن لمدقق نظم المعلومات أن يتوقع العثور على أخطاء مفصلة للنظام في سجل وحدة التحكم."
+                    }
+                },
+                {
+                    id: 67,
+                    question: "Atomicity enforces data integrity by ensuring that a transaction is either completed in its entirety or not at all. Atomicity is part of the ACID test reference for transaction processing. True or false?",
+                    options: [
+                        "A) True",
+                        "B) False"
+                    ],
+                    correctAnswer: 0,
+                    explanation: "Atomicity enforces data integrity by ensuring that a transaction is either completed in its entirety or not at all.",
+                    arabic: {
+                        question: "تطبق الذرية سلامة البيانات من خلال ضمان إكمال المعاملة بالكامل أو عدم إكمالها على الإطلاق. الذرية جزء من اختبار ACID المرجعي لمعالجة المعاملات. صحيح أم خطأ؟",
+                        options: [
+                            "أ) صحيح",
+                            "ب) خطأ"
+                        ],
+                        explanation: "تطبق الذرية سلامة البيانات من خلال ضمان إكمال المعاملة بالكامل أو عدم إكمالها على الإطلاق."
+                    }
+                },
+                {
+                    id: 68,
+                    question: "Why does the IS auditor often review the system logs?",
+                    options: [
+                        "A) To get evidence of password spoofing",
+                        "B) To get evidence of data copy activities",
+                        "C) To determine the existence of unauthorized access to data by a user or program",
+                        "D) To get evidence of password sharing"
+                    ],
+                    correctAnswer: 2,
+                    explanation: "When trying to determine the existence of unauthorized access to data, the IS auditor will often review the system logs.",
+                    arabic: {
+                        question: "لماذا يراجع مدقق نظم المعلومات غالبًا سجلات النظام؟",
+                        options: [
+                            "أ) للحصول على دليل على انتحال كلمة المرور",
+                            "ب) للحصول على دليل على أنشطة نسخ البيانات",
+                            "ج) لتحديد وجود وصول غير مصرح به إلى البيانات من قبل مستخدم أو برنامج",
+                            "د) للحصول على دليل على مشاركة كلمة المرور"
+                        ],
+                        explanation: "عند محاولة تحديد وجود وصول غير مصرح به إلى البيانات، سيراجع مدقق نظم المعلومات غالبًا سجلات النظام."
+                    }
+                },
+                {
+                    id: 69,
+                    question: "What is essential for the IS auditor to obtain a clear understanding of network management?",
+                    options: [
+                        "A) Security administrator access to systems",
+                        "B) Systems logs of all hosts providing application services",
+                        "C) A graphical map of the network topology",
+                        "D) Administrator access to systems"
+                    ],
+                    correctAnswer: 2,
+                    explanation: "A graphical interface to the map of the network topology is essential for the IS auditor to understand network management.",
+                    arabic: {
+                        question: "ما الضروري لمدقق نظم المعلومات للحصول على فهم واضح لإدارة الشبكة؟",
+                        options: [
+                            "أ) وصول مسؤول الأمن إلى الأنظمة",
+                            "ب) سجلات النظام لجميع المضيفين التي تقدم خدمات التطبيقات",
+                            "ج) خريطة رسومية لطوبولوجيا الشبكة",
+                            "د) وصول المسؤول إلى الأنظمة"
+                        ],
+                        explanation: "الواجهة الرسومية لخريطة طوبولوجيا الشبكة ضرورية لمدقق نظم المعلومات لفهم إدارة الشبكة."
+                    }
+                },
+                {
+                    id: 70,
+                    question: "How is risk affected if users have direct access to a database at the system level?",
+                    options: [
+                        "A) Risk of unauthorized access increases, but risk of untraceable changes to the database decreases",
+                        "B) Risk of unauthorized and untraceable changes to the database increases",
+                        "C) Risk of unauthorized access decreases, but risk of untraceable changes to the database increases",
+                        "D) Risk of unauthorized and untraceable changes to the database decreases"
+                    ],
+                    correctAnswer: 1,
+                    explanation: "If users have direct access to a database at the system level, the risk of unauthorized and untraceable changes increases.",
+                    arabic: {
+                        question: "كيف تتأثر المخاطر إذا كان للمستخدمين وصول مباشر إلى قاعدة البيانات على مستوى النظام؟",
+                        options: [
+                            "أ) تزيد مخاطر الوصول غير المصرح به، لكن تقل مخاطر التغييرات غير القابلة للتتبع في قاعدة البيانات",
+                            "ب) تزيد مخاطر التغييرات غير المصرح بها وغير القابلة للتتبع في قاعدة البيانات",
+                            "ج) تقل مخاطر الوصول غير المصرح به، لكن تزيد مخاطر التغييرات غير القابلة للتتبع في قاعدة البيانات",
+                            "د) تقل مخاطر التغييرات غير المصرح بها وغير القابلة للتتبع في قاعدة البيانات"
+                        ],
+                        explanation: "إذا كان للمستخدمين وصول مباشر إلى قاعدة البيانات على مستوى النظام، تزيد مخاطر التغييرات غير المصرح بها وغير القابلة للتتبع."
+                    }
+                },
+                {
+                    id: 71,
+                    question: "What is the most common purpose of a virtual private network implementation?",
+                    options: [
+                        "A) A VPN helps to secure access between an enterprise and its partners when communicating over an otherwise unsecured channel such as the Internet",
+                        "B) A VPN helps to secure access between an enterprise and its partners when communicating over a dedicated T1 connection",
+                        "C) A VPN helps to secure access within an enterprise when communicating over a dedicated T1 connection between network segments within the same facility",
+                        "D) A VPN helps to secure access between an enterprise and its partners when communicating over a wireless connection"
+                    ],
+                    correctAnswer: 0,
+                    explanation: "A virtual private network (VPN) helps to secure access between an enterprise and its partners when communicating over an otherwise unsecured channel such as the Internet.",
+                    arabic: {
+                        question: "ما هو الغرض الأكثر شيوعًا لتنفيذ شبكة افتراضية خاصة؟",
+                        options: [
+                            "أ) تساعد الشبكة الافتراضية الخاصة في تأمين الوصول بين مؤسسة وشركائها عند التواصل عبر قناة غير آمنة مثل الإنترنت",
+                            "ب) تساعد الشبكة الافتراضية الخاصة في تأمين الوصول بين مؤسسة وشركائها عند التواصل عبر اتصال T1 مخصص",
+                            "ج) تساعد الشبكة الافتراضية الخاصة في تأمين الوصول داخل مؤسسة عند التواصل عبر اتصال T1 مخصص بين أجزاء الشبكة داخل المنشأة نفسها",
+                            "د) تساعد الشبكة الافتراضية الخاصة في تأمين الوصول بين مؤسسة وشركائها عند التواصل عبر اتصال لاسلكي"
+                        ],
+                        explanation: "تساعد الشبكة الافتراضية الخاصة في تأمين الوصول بين مؤسسة وشركائها عند التواصل عبر قناة غير آمنة مثل الإنترنت."
+                    }
+                },
+                {
+                    id: 72,
+                    question: "What benefit does using capacity-monitoring software to monitor usage patterns and trends provide to management? Choose the BEST answer.",
+                    options: [
+                        "A) The software can dynamically readjust network traffic capabilities based upon current usage",
+                        "B) The software produces nice reports that really impress management",
+                        "C) It allows users to properly allocate resources and ensure continuous efficiency of operations",
+                        "D) It allows management to properly allocate resources and ensure continuous efficiency of operations"
+                    ],
+                    correctAnswer: 3,
+                    explanation: "Using capacity-monitoring software enables management to properly allocate resources and ensure continuous efficiency of operations.",
+                    arabic: {
+                        question: "ما الفائدة التي يوفرها استخدام برنامج مراقبة السعة لمراقبة أنماط الاستخدام والاتجاهات للإدارة؟ اختر أفضل إجابة.",
+                        options: [
+                            "أ) يمكن للبرنامج إعادة ضبط قدرات حركة مرور الشبكة ديناميكيًا بناءً على الاستخدام الحالي",
+                            "ب) ينتج البرنامج تقارير لطيفة تثير إعجاب الإدارة حقًا",
+                            "ج) يسمح للمستخدمين بتخصيص الموارد بشكل صحيح وضمان كفاءة مستمرة للعمليات",
+                            "د) يسمح للإدارة بتخصيص الموارد بشكل صحيح وضمان كفاءة مستمرة للعمليات"
+                        ],
+                        explanation: "يسمح استخدام برنامج مراقبة السعة للإدارة بتخصيص الموارد بشكل صحيح وضمان كفاءة مستمرة للعمليات."
+                    }
+                },
+                {
+                    id: 73,
+                    question: "What can be very helpful to an IS auditor when determining the efficacy of a systems maintenance program? Choose the BEST answer.",
+                    options: [
+                        "A) Network-monitoring software",
+                        "B) A system downtime log",
+                        "C) Administration activity reports",
+                        "D) Help-desk utilization trend reports"
+                    ],
+                    correctAnswer: 1,
+                    explanation: "A system downtime log can be very helpful to an IS auditor when determining the efficacy of a systems maintenance program.",
+                    arabic: {
+                        question: "ما الذي يمكن أن يكون مفيدًا جدًا لمدقق نظم المعلومات عند تحديد فعالية برنامج صيانة الأنظمة؟ اختر أفضل إجابة.",
+                        options: [
+                            "أ) برنامج مراقبة الشبكة",
+                            "ب) سجل توقف النظام",
+                            "ج) تقارير نشاط الإدارة",
+                            "د) تقارير اتجاهات استخدام مكتب المساعدة"
+                        ],
+                        explanation: "يمكن أن يكون سجل توقف النظام مفيدًا جدًا لمدقق نظم المعلومات عند تحديد فعالية برنامج صيانة الأنظمة."
+                    }
+                },
+                {
+                    id: 74,
+                    question: "What are used as a countermeasure for potential database corruption when two processes attempt to simultaneously edit or update the same information? Choose the BEST answer.",
+                    options: [
+                        "A) Referential integrity controls",
+                        "B) Normalization controls",
+                        "C) Concurrency controls",
+                        "D) Run-to-run totals"
+                    ],
+                    correctAnswer: 2,
+                    explanation: "Concurrency controls are used as a countermeasure for potential database corruption when two processes attempt to simultaneously edit or update the same information.",
+                    arabic: {
+                        question: "ما الذي يُستخدم كإجراء مضاد للتلف المحتمل لقاعدة البيانات عندما تحاول عمليتان تحرير أو تحديث نفس المعلومات في وقت واحد؟ اختر أفضل إجابة.",
+                        options: [
+                            "أ) ضوابط السلامة المرجعية",
+                            "ب) ضوابط التطبيع",
+                            "ج) ضوابط التزامن",
+                            "د) الإجماليات من تشغيل إلى تشغيل"
+                        ],
+                        explanation: "تُستخدم ضوابط التزامن كإجراء مضاد للتلف المحتمل لقاعدة البيانات عندما تحاول عمليتان تحرير أو تحديث نفس المعلومات في وقت واحد."
+                    }
+                },
+                {
+                    id: 75,
+                    question: "What increases encryption overhead and cost the most?",
+                    options: [
+                        "A) A long symmetric encryption key",
+                        "B) A long asymmetric encryption key",
+                        "C) A long Advanced Encryption Standard (AES) key",
+                        "D) A long Data Encryption Standard (DES) key"
+                    ],
+                    correctAnswer: 1,
+                    explanation: "A long asymmetric encryption key (public key encryption) increases encryption overhead and cost.",
+                    arabic: {
+                        question: "ما الذي يزيد عبء التشفير والتكلفة أكثر؟",
+                        options: [
+                            "أ) مفتاح تشفير متماثل طويل",
+                            "ب) مفتاح تشفير غير متماثل طويل",
+                            "ج) مفتاح معيار التشفير المتقدم طويل",
+                            "د) مفتاح معيار تشفير البيانات طويل"
+                        ],
+                        explanation: "يزيد مفتاح التشفير غير المتماثل الطويل (تشفير المفتاح العام) عبء التشفير والتكلفة."
+                    }
+                },
+                {
+                    id: 76,
+                    question: "Which of the following best characterizes 'worms'?",
+                    options: [
+                        "A) Malicious programs that can run independently and can propagate without the aid of a carrier program such as email",
+                        "B) Programming code errors that cause a program to repeatedly dump data",
+                        "C) Malicious programs that require the aid of a carrier program such as email",
+                        "D) Malicious programs that masquerade as common applications such as screensavers or macro-enabled Word documents"
+                    ],
+                    correctAnswer: 0,
+                    explanation: "Worms are malicious programs that can run independently and can propagate without the aid of a carrier program such as email.",
+                    arabic: {
+                        question: "أي مما يلي يميز 'الديدان' بشكل أفضل؟",
+                        options: [
+                            "أ) برامج خبيثة يمكن أن تعمل بشكل مستقل ويمكن أن تنتشر دون مساعدة برنامج حامل مثل البريد الإلكتروني",
+                            "ب) أخطاء كود البرمجة التي تسبب إلقاء البرنامج للبيانات بشكل متكرر",
+                            "ج) برامج خبيثة تتطلب مساعدة برنامج حامل مثل البريد الإلكتروني",
+                            "د) برامج خبيثة تتظاهر بأنها تطبيقات شائعة مثل شاشات التوقف أو مستندات Word الممكّنة بماكرو"
+                        ],
+                        explanation: "الديدان هي برامج خبيثة يمكن أن تعمل بشكل مستقل ويمكن أن تنتشر دون مساعدة برنامج حامل مثل البريد الإلكتروني."
+                    }
+                },
+                {
+                    id: 77,
+                    question: "What is an initial step in creating a proper firewall policy?",
+                    options: [
+                        "A) Assigning access to users according to the principle of least privilege",
+                        "B) Determining appropriate firewall hardware and software",
+                        "C) Identifying network applications such as mail, web, or FTP servers",
+                        "D) Configuring firewall access rules"
+                    ],
+                    correctAnswer: 2,
+                    explanation: "Identifying network applications such as mail, web, or FTP servers to be externally accessed is an initial step.",
+                    arabic: {
+                        question: "ما هي الخطوة الأولية في إنشاء سياسة جدار حماية مناسبة؟",
+                        options: [
+                            "أ) تعيين الوصول للمستخدمين وفقًا لمبدأ أقل امتياز",
+                            "ب) تحديد أجهزة وبرامج جدار الحماية المناسبة",
+                            "ج) تحديد تطبيقات الشبكة مثل خوادم البريد أو الويب أو FTP",
+                            "د) تكوين قواعد وصول جدار الحماية"
+                        ],
+                        explanation: "تحديد تطبيقات الشبكة مثل خوادم البريد أو الويب أو FTP التي سيتم الوصول إليها خارجيًا هي خطوة أولية."
+                    }
+                },
+                {
+                    id: 78,
+                    question: "What type of cryptosystem is characterized by data being encrypted by the sender using the recipient's public key, and the data then being decrypted using the recipient's private key?",
+                    options: [
+                        "A) With public-key encryption, or symmetric encryption",
+                        "B) With public-key encryption, or asymmetric encryption",
+                        "C) With shared-key encryption, or symmetric encryption",
+                        "D) With shared-key encryption, or asymmetric encryption"
+                    ],
+                    correctAnswer: 1,
+                    explanation: "With public-key encryption or asymmetric encryption, data is encrypted by the sender using the recipient's public key; the data is then decrypted using the recipient's private key.",
+                    arabic: {
+                        question: "ما نوع نظام التشفير الذي يتميز بتشفير البيانات من قبل المرسل باستخدام المفتاح العام للمستلم، ثم فك تشفير البيانات باستخدام المفتاح الخاص للمستلم؟",
+                        options: [
+                            "أ) بتشفير المفتاح العام، أو التشفير المتماثل",
+                            "ب) بتشفير المفتاح العام، أو التشفير غير المتماثل",
+                            "ج) بتشفير المفتاح المشترك، أو التشفير المتماثل",
+                            "د) بتشفير المفتاح المشترك، أو التشفير غير المتماثل"
+                        ],
+                        explanation: "بتشفير المفتاح العام أو التشفير غير المتماثل، يتم تشفير البيانات من قبل المرسل باستخدام المفتاح العام للمستلم؛ ثم يتم فك تشفير البيانات باستخدام المفتاح الخاص للمستلم."
+                    }
+                },
+                {
+                    id: 79,
+                    question: "How does the SSL network protocol provide confidentiality?",
+                    options: [
+                        "A) Through symmetric encryption such as RSA",
+                        "B) Through asymmetric encryption such as Data Encryption Standard, or DES",
+                        "C) Through asymmetric encryption such as Advanced Encryption Standard, or AES",
+                        "D) Through symmetric encryption such as Data Encryption Standard, or DES"
+                    ],
+                    correctAnswer: 3,
+                    explanation: "The SSL network protocol provides confidentiality through symmetric encryption, primarily using the Data Encryption Standard (DES).",
+                    arabic: {
+                        question: "كيف يوفر بروتوكول الشبكة SSL السرية؟",
+                        options: [
+                            "أ) من خلال التشفير المتماثل مثل RSA",
+                            "ب) من خلال التشفير غير المتماثل مثل معيار تشفير البيانات، أو DES",
+                            "ج) من خلال التشفير غير المتماثل مثل معيار التشفير المتقدم، أو AES",
+                            "د) من خلال التشفير المتماثل مثل معيار تشفير البيانات، أو DES"
+                        ],
+                        explanation: "يوفر بروتوكول الشبكة SSL السرية من خلال التشفير المتماثل، باستخدام معيار تشفير البيانات بشكل أساسي."
+                    }
+                },
+                {
+                    id: 80,
+                    question: "What are used as the framework for developing logical access controls?",
+                    options: [
+                        "A) Information systems security policies",
+                        "B) Organizational security policies",
+                        "C) Access Control Lists (ACL)",
+                        "D) Organizational charts for identifying roles and responsibilities"
+                    ],
+                    correctAnswer: 0,
+                    explanation: "Information systems security policies are used as the framework for developing logical access controls.",
+                    arabic: {
+                        question: "ما الذي يُستخدم كإطار عمل لتطوير ضوابط الوصول المنطقية؟",
+                        options: [
+                            "أ) سياسات أمن نظم المعلومات",
+                            "ب) سياسات الأمن التنظيمية",
+                            "ج) قوائم التحكم في الوصول",
+                            "د) المخططات التنظيمية لتحديد الأدوار والمسؤوليات"
+                        ],
+                        explanation: "تُستخدم سياسات أمن نظم المعلومات كإطار عمل لتطوير ضوابط الوصول المنطقية."
+                    }
+                },
+                {
+                    id: 81,
+                    question: "Which of the following are effective controls for detecting duplicate transactions such as payments made or received?",
+                    options: [
+                        "A) Concurrency controls",
+                        "B) Reasonableness checks",
+                        "C) Time stamps",
+                        "D) Referential integrity controls"
+                    ],
+                    correctAnswer: 2,
+                    explanation: "Time stamps are an effective control for detecting duplicate transactions by providing a record of when transactions occur.",
+                    arabic: {
+                        question: "أي من الضوابط التالية فعال لاكتشاف المعاملات المكررة مثل المدفوعات المدفوعة أو المستلمة؟",
+                        options: [
+                            "أ) ضوابط التزامن",
+                            "ب) فحوص المعقولية",
+                            "ج) الطوابع الزمنية",
+                            "د) ضوابط السلامة المرجعية"
+                        ],
+                        explanation: "الطوابع الزمنية هي رقابة فعالة لاكتشاف المعاملات المكررة من خلال توفير سجل لوقت حدوث المعاملات."
+                    }
+                },
+                {
+                    id: 82,
+                    question: "Which of the following is a good control for protecting confidential data residing on a PC?",
+                    options: [
+                        "A) Personal firewall",
+                        "B) File encapsulation",
+                        "C) File encryption",
+                        "D) Host-based intrusion detection"
+                    ],
+                    correctAnswer: 2,
+                    explanation: "File encryption is a strong control for protecting confidential data on a PC, ensuring that data is unreadable without the proper key.",
+                    arabic: {
+                        question: "أي مما يلي هو رقابة جيدة لحماية البيانات السرية الموجودة على جهاز كمبيوتر شخصي؟",
+                        options: [
+                            "أ) جدار حماية شخصي",
+                            "ب) تغليف الملف",
+                            "ج) تشفير الملف",
+                            "د) كشف التسلل المستند إلى المضيف"
+                        ],
+                        explanation: "تشفير الملف هو رقابة قوية لحماية البيانات السرية على جهاز كمبيوتر شخصي، مما يضمن أن البيانات غير قابلة للقراءة بدون المفتاح المناسب."
+                    }
+                },
+                {
+                    id: 83,
+                    question: "Which of the following is a guiding best practice for implementing logical access controls?",
+                    options: [
+                        "A) Implementing the Biba Integrity Model",
+                        "B) Access is granted on a least-privilege basis, per the organization's data owners",
+                        "C) Implementing the Take-Grant access control model",
+                        "D) Classifying data according to the subject's requirements"
+                    ],
+                    correctAnswer: 1,
+                    explanation: "A guiding best practice is to grant access on a least-privilege basis according to the organization's data owners.",
+                    arabic: {
+                        question: "أي مما يلي هو أفضل ممارسة توجيهية لتنفيذ ضوابط الوصول المنطقية؟",
+                        options: [
+                            "أ) تنفيذ نموذج نزاهة Biba",
+                            "ب) يُمنح الوصول على أساس أقل امتياز، وفقًا لملاك البيانات في المؤسسة",
+                            "ج) تنفيذ نموذج التحكم في الوصول Take-Grant",
+                            "د) تصنيف البيانات وفقًا لمتطلبات الموضوع"
+                        ],
+                        explanation: "أفضل ممارسة توجيهية هي منح الوصول على أساس أقل امتياز وفقًا لملاك البيانات في المؤسسة."
+                    }
+                },
+                {
+                    id: 84,
+                    question: "What does PKI use to provide some of the strongest overall control over data confidentiality, reliability, and integrity for Internet transactions?",
+                    options: [
+                        "A) A combination of public-key cryptography and digital certificates and two-factor authentication",
+                        "B) A combination of public-key cryptography and two-factor authentication",
+                        "C) A combination of public-key cryptography and digital certificates",
+                        "D) A combination of digital certificates and two-factor authentication"
+                    ],
+                    correctAnswer: 2,
+                    explanation: "Public Key Infrastructure (PKI) combines public-key cryptography and digital certificates to enhance confidentiality, reliability, and integrity.",
+                    arabic: {
+                        question: "ماذا تستخدم البنية التحتية للمفاتيح العامة لتوفير بعض أقوى الرقابة الشاملة على سرية وموثوقية وسلامة البيانات لمعاملات الإنترنت؟",
+                        options: [
+                            "أ) مزيج من تشفير المفتاح العام والشهادات الرقمية والمصادقة ذات العاملين",
+                            "ب) مزيج من تشفير المفتاح العام والمصادقة ذات العاملين",
+                            "ج) مزيج من تشفير المفتاح العام والشهادات الرقمية",
+                            "د) مزيج من الشهادات الرقمية والمصادقة ذات العاملين"
+                        ],
+                        explanation: "تدمج البنية التحتية للمفاتيح العامة بين تشفير المفتاح العام والشهادات الرقمية لتعزيز السرية والموثوقية والسلامة."
+                    }
+                },
+                {
+                    id: 85,
+                    question: "Which of the following do digital signatures provide?",
+                    options: [
+                        "A) Authentication and integrity of data",
+                        "B) Authentication and confidentiality of data",
+                        "C) Confidentiality and integrity of data",
+                        "D) Authentication and availability of data"
+                    ],
+                    correctAnswer: 0,
+                    explanation: "Digital signatures primarily provide authentication and integrity of data, ensuring that the data comes from a verified source.",
+                    arabic: {
+                        question: "ماذا توفر التوقيعات الرقمية؟",
+                        options: [
+                            "أ) المصادقة وسلامة البيانات",
+                            "ب) المصادقة وسرية البيانات",
+                            "ج) السرية وسلامة البيانات",
+                            "د) المصادقة وتوافر البيانات"
+                        ],
+                        explanation: "توفر التوقيعات الرقمية بشكل أساسي المصادقة وسلامة البيانات، مما يضمن أن البيانات تأتي من مصدر موثوق."
+                    }
+                },
+                {
+                    id: 86,
+                    question: "Regarding digital signature implementation, which of the following answers is correct?",
+                    options: [
+                        "A) A digital signature is created by the sender to prove message integrity by encrypting the message with the sender's private key. Upon receiving the data, the recipient can decrypt the data using the sender's public key",
+                        "B) A digital signature is created by the sender to prove message integrity by encrypting the message with the recipient's public key. Upon receiving the data, the recipient can decrypt the data using the recipient's public key",
+                        "C) A digital signature is created by the sender to prove message integrity by initially using a hashing algorithm to produce a hash value or message digest from the entire message contents. Upon receiving the data, the recipient can independently create it",
+                        "D) A digital signature is created by the sender to prove message integrity by encrypting the message with the sender's public key. Upon receiving the data, the recipient can decrypt the data using the recipient's private key"
+                    ],
+                    correctAnswer: 2,
+                    explanation: "A digital signature involves creating a hash value of the message contents for integrity validation.",
+                    arabic: {
+                        question: "بخصوص تنفيذ التوقيع الرقمي، أي من الإجابات التالية صحيحة؟",
+                        options: [
+                            "أ) يتم إنشاء التوقيع الرقمي من قبل المرسل لإثبات سلامة الرسالة عن طريق تشفير الرسالة باستخدام المفتاح الخاص للمرسل. عند استلام البيانات، يمكن للمستلم فك تشفير البيانات باستخدام المفتاح العام للمرسل",
+                            "ب) يتم إنشاء التوقيع الرقمي من قبل المرسل لإثبات سلامة الرسالة عن طريق تشفير الرسالة باستخدام المفتاح العام للمستلم. عند استلام البيانات، يمكن للمستلم فك تشفير البيانات باستخدام المفتاح العام للمستلم",
+                            "ج) يتم إنشاء التوقيع الرقمي من قبل المرسل لإثبات سلامة الرسالة عن طريق استخدام خوارزمية تجزئة في البداية لإنتاج قيمة تجزئة أو ملخص رسالة من محتويات الرسالة بأكملها. عند استلام البيانات، يمكن للمستلم إنشاؤها بشكل مستقل",
+                            "د) يتم إنشاء التوقيع الرقمي من قبل المرسل لإثبات سلامة الرسالة عن طريق تشفير الرسالة باستخدام المفتاح العام للمرسل. عند استلام البيانات، يمكن للمستلم فك تشفير البيانات باستخدام المفتاح الخاص للمستلم"
+                        ],
+                        explanation: "يتضمن التوقيع الرقمي إنشاء قيمة تجزئة لمحتويات الرسالة للتحقق من السلامة."
+                    }
+                },
+                {
+                    id: 87,
+                    question: "Which of the following would provide the highest degree of server access control?",
+                    options: [
+                        "A) A mantrap-monitored entryway to the server room",
+                        "B) Host-based intrusion detection combined with CCTV",
+                        "C) Network-based intrusion detection",
+                        "D) A fingerprint scanner facilitating biometric access control"
+                    ],
+                    correctAnswer: 3,
+                    explanation: "A fingerprint scanner provides a very high degree of access control because biometric systems are difficult to forge.",
+                    arabic: {
+                        question: "أي مما يلي يوفر أعلى درجة من التحكم في الوصول إلى الخادم؟",
+                        options: [
+                            "أ) مدخل لغرفة الخادم مراقب بفخ مانع",
+                            "ب) كشف التسلل المستند إلى المضيف مع كاميرات مراقبة",
+                            "ج) كشف التسلل المستند إلى الشبكة",
+                            "د) ماسح بصمة الإصبع الذي يسهل التحكم في الوصول البيومتري"
+                        ],
+                        explanation: "يوفر ماسح بصمة الإصبع درجة عالية جدًا من التحكم في الوصول لأن الأنظمة البيومترية يصعب تزويرها."
+                    }
+                },
+                {
+                    id: 88,
+                    question: "What are often the primary safeguards for systems software and data?",
+                    options: [
+                        "A) Administrative access controls",
+                        "B) Logical access controls",
+                        "C) Physical access controls",
+                        "D) Detective access controls"
+                    ],
+                    correctAnswer: 1,
+                    explanation: "Logical access controls are typically the primary safeguards for systems software and data.",
+                    arabic: {
+                        question: "ما الذي يكون غالبًا الضمانات الأساسية لبرامج وأنظمة البيانات؟",
+                        options: [
+                            "أ) ضوابط الوصول الإدارية",
+                            "ب) ضوابط الوصول المنطقية",
+                            "ج) ضوابط الوصول المادية",
+                            "د) ضوابط الوصول الكاشفة"
+                        ],
+                        explanation: "ضوابط الوصول المنطقية هي عادةً الضمانات الأساسية لبرامج وأنظمة البيانات."
+                    }
+                },
+                {
+                    id: 89,
+                    question: "Which of the following is often used as a detection and deterrent control against Internet attacks?",
+                    options: [
+                        "A) Honeypots",
+                        "B) CCTV",
+                        "C) VPN",
+                        "D) VLAN"
+                    ],
+                    correctAnswer: 0,
+                    explanation: "Honeypots are designed to attract and trap potential attackers, providing both detection and deterrent capabilities.",
+                    arabic: {
+                        question: "أي مما يلي يُستخدم غالبًا كرقابة كشف وردع ضد هجمات الإنترنت؟",
+                        options: [
+                            "أ) أجهزة التصيد",
+                            "ب) كاميرات مراقبة",
+                            "ج) شبكة افتراضية خاصة",
+                            "د) شبكة محلية افتراضية"
+                        ],
+                        explanation: "صُممت أجهزة التصيد لجذب واحتجاز المهاجمين المحتملين، وتوفير قدرات الكشف والردع."
+                    }
+                },
+                {
+                    id: 90,
+                    question: "Which of the following BEST characterizes a mantrap or deadman door, which is used as a deterrent control for the vulnerability of piggybacking?",
+                    options: [
+                        "A) A monitored double-doorway entry system",
+                        "B) A monitored turnstile entry system",
+                        "C) A monitored doorway entry system",
+                        "D) A one-way door that does not allow exit after entry"
+                    ],
+                    correctAnswer: 0,
+                    explanation: "A monitored double-doorway entry system, or mantrap, is designed to prevent unauthorized entry.",
+                    arabic: {
+                        question: "أي مما يلي يميز بشكل أفضل فخ المدخل أو الباب المزدوج، الذي يُستخدم كرقابة ردع لضعف الدخول المصاحب؟",
+                        options: [
+                            "أ) نظام مدخل باب مزدوج مراقب",
+                            "ب) نظام مدخل بوابات دوارة مراقب",
+                            "ج) نظام مدخل باب مراقب",
+                            "د) باب ذو اتجاه واحد لا يسمح بالخروج بعد الدخول"
+                        ],
+                        explanation: "صُمم نظام مدخل الباب المزدوج المراقب، أو فخ المدخل، لمنع الدخول غير المصرح به."
+                    }
+                },
+                {
+                    id: 91,
+                    question: "Which of the following is an effective method for controlling downloading of files via FTP? Choose the BEST answer.",
+                    options: [
+                        "A) An application-layer gateway, or proxy firewall, but not stateful inspection firewalls",
+                        "B) An application-layer gateway, or proxy firewall",
+                        "C) A circuit-level gateway",
+                        "D) A first-generation packet-filtering firewall"
+                    ],
+                    correctAnswer: 1,
+                    explanation: "Application-layer gateways or proxy firewalls are effective for controlling FTP downloads.",
+                    arabic: {
+                        question: "أي مما يلي هو طريقة فعالة للتحكم في تنزيل الملفات عبر FTP؟ اختر أفضل إجابة.",
+                        options: [
+                            "أ) بوابة طبقة التطبيق، أو جدار حماية الوكيل، ولكن ليس جدران الحماية ذات فحص الحالة",
+                            "ب) بوابة طبقة التطبيق، أو جدار حماية الوكيل",
+                            "ج) بوابة مستوى الدائرة",
+                            "د) جدار حماية تصفية الحزم من الجيل الأول"
+                        ],
+                        explanation: "بوابات طبقة التطبيق أو جدران حماية الوكيل فعالة للتحكم في تنزيلات FTP."
+                    }
+                },
+                {
+                    id: 92,
+                    question: "Which of the following provides the strongest authentication for physical access control?",
+                    options: [
+                        "A) Sign-in logs",
+                        "B) Dynamic passwords",
+                        "C) Key verification",
+                        "D) Biometrics"
+                    ],
+                    correctAnswer: 3,
+                    explanation: "Biometrics provides the strongest authentication method for physical access control because it relies on unique physical traits.",
+                    arabic: {
+                        question: "أي مما يلي يوفر أقوى مصادقة للتحكم في الوصول المادي؟",
+                        options: [
+                            "أ) سجلات تسجيل الدخول",
+                            "ب) كلمات مرور ديناميكية",
+                            "ج) التحقق من المفتاح",
+                            "د) المقاييس الحيوية"
+                        ],
+                        explanation: "توفر المقاييس الحيوية أقوى طريقة مصادقة للتحكم في الوصول المادي لأنها تعتمد على سمات جسدية فريدة."
+                    }
+                },
+                {
+                    id: 93,
+                    question: "What is an effective countermeasure for the vulnerability of data entry operators potentially leaving their computers without logging off? Choose the BEST answer.",
+                    options: [
+                        "A) Employee security awareness training",
+                        "B) Administrator alerts",
+                        "C) Screensaver passwords",
+                        "D) Close supervision"
+                    ],
+                    correctAnswer: 2,
+                    explanation: "Screensaver passwords are an effective countermeasure to prevent unauthorized access when operators leave computers unattended.",
+                    arabic: {
+                        question: "ما هو الإجراء المضاد الفعال لضعف مشغلي إدخال البيانات الذين قد يتركون أجهزة الكمبيوتر الخاصة بهم دون تسجيل الخروج؟ اختر أفضل إجابة.",
+                        options: [
+                            "أ) تدريب الموظفين على الوعي الأمني",
+                            "ب) تنبيهات المسؤول",
+                            "ج) كلمات مرور شاشة التوقف",
+                            "د) إشراف وثيق"
+                        ],
+                        explanation: "كلمات مرور شاشة التوقف هي إجراء مضاد فعال لمنع الوصول غير المصرح به عندما يترك المشغلون أجهزة الكمبيوتر دون مراقبة."
+                    }
+                },
+                {
+                    id: 94,
+                    question: "What can ISPs use to implement inbound traffic filtering as a control to identify IP packets transmitted from unauthorized sources? Choose the BEST answer.",
+                    options: [
+                        "A) OSI Layer 2 switches with packet filtering enabled",
+                        "B) Virtual Private Networks",
+                        "C) Access Control Lists (ACL)",
+                        "D) Point-to-Point Tunneling Protocol"
+                    ],
+                    correctAnswer: 2,
+                    explanation: "ISPs can implement inbound traffic filtering using Access Control Lists (ACL) to block unauthorized IP packets.",
+                    arabic: {
+                        question: "ماذا يمكن لمزودي خدمة الإنترنت استخدامه لتنفيذ تصفية حركة المرور الواردة كرقابة لتحديد حزم IP المنقولة من مصادر غير مصرح بها؟ اختر أفضل إجابة.",
+                        options: [
+                            "أ) محولات طبقة OSI 2 مع تمكين تصفية الحزم",
+                            "ب) الشبكات الافتراضية الخاصة",
+                            "ج) قوائم التحكم في الوصول",
+                            "د) بروتوكول الأنفاق من نقطة إلى نقطة"
+                        ],
+                        explanation: "يمكن لمزودي خدمة الإنترنت تنفيذ تصفية حركة المرور الواردة باستخدام قوائم التحكم في الوصول لحظر حزم IP غير المصرح بها."
+                    }
+                },
+                {
+                    id: 95,
+                    question: "What is the key distinction between encryption and hashing algorithms?",
+                    options: [
+                        "A) Hashing algorithms ensure data confidentiality",
+                        "B) Hashing algorithms are irreversible",
+                        "C) Encryption algorithms ensure data integrity",
+                        "D) Encryption algorithms are not irreversible"
+                    ],
+                    correctAnswer: 1,
+                    explanation: "A key distinction is that hashing algorithms are irreversible, meaning you cannot derive the original input from the hash output.",
+                    arabic: {
+                        question: "ما هو التمييز الرئيسي بين خوارزميات التشفير والتجزئة؟",
+                        options: [
+                            "أ) تضمن خوارزميات التجزئة سرية البيانات",
+                            "ب) خوارزميات التجزئة لا رجعة فيها",
+                            "ج) تضمن خوارزميات التشفير سلامة البيانات",
+                            "د) خوارزميات التشفير ليست لا رجعة فيها"
+                        ],
+                        explanation: "التمييز الرئيسي هو أن خوارزميات التجزئة لا رجعة فيها، مما يعني أنه لا يمكنك استنتاج الإدخال الأصلي من ناتج التجزئة."
+                    }
+                },
+                {
+                    id: 96,
+                    question: "Which of the following is BEST characterized by unauthorized modification of data before or during systems data entry?",
+                    options: [
+                        "A) Data diddling",
+                        "B) Skimming",
+                        "C) Data corruption",
+                        "D) Salami attack"
+                    ],
+                    correctAnswer: 0,
+                    explanation: "Data diddling involves unauthorized changes to data before it is entered into a system.",
+                    arabic: {
+                        question: "أي مما يلي يتميز بشكل أفضل بالتعديل غير المصرح به للبيانات قبل أو أثناء إدخال بيانات الأنظمة؟",
+                        options: [
+                            "أ) تلاعب بالبيانات",
+                            "ب) تجريد",
+                            "ج) فساد البيانات",
+                            "د) هجوم السلامي"
+                        ],
+                        explanation: "يتضمن التلاعب بالبيانات تغييرات غير مصرح بها للبيانات قبل إدخالها في نظام."
+                    }
+                },
+                {
+                    id: 97,
+                    question: "Which of the following is used to evaluate biometric access controls?",
+                    options: [
+                        "A) FAR",
+                        "B) EER",
+                        "C) ERR",
+                        "D) FRR"
+                    ],
+                    correctAnswer: 1,
+                    explanation: "The Equal Error Rate (EER) is used to evaluate biometric access controls.",
+                    arabic: {
+                        question: "أي مما يلي يُستخدم لتقييم ضوابط الوصول البيومترية؟",
+                        options: [
+                            "أ) معدل القبول الكاذب",
+                            "ب) معدل الخطأ المتساوي",
+                            "ج) معدل الخطأ",
+                            "د) معدل الرفض الكاذب"
+                        ],
+                        explanation: "يُستخدم معدل الخطأ المتساوي لتقييم ضوابط الوصول البيومترية."
+                    }
+                },
+                {
+                    id: 98,
+                    question: "Who is ultimately responsible and accountable for reviewing user access to systems?",
+                    options: [
+                        "A) Systems security administrators",
+                        "B) Data custodians",
+                        "C) Data owners",
+                        "D) Information systems auditors"
+                    ],
+                    correctAnswer: 2,
+                    explanation: "Data owners are responsible for reviewing user access to ensure that access privileges align with policies.",
+                    arabic: {
+                        question: "من المسؤول والمحاسب في النهاية عن مراجعة وصول المستخدمين إلى الأنظمة؟",
+                        options: [
+                            "أ) مسؤولي أمن الأنظمة",
+                            "ب) أمناء البيانات",
+                            "ج) ملاك البيانات",
+                            "د) مدققي نظم المعلومات"
+                        ],
+                        explanation: "ملاك البيانات مسؤولون عن مراجعة وصول المستخدمين لضمان أن امتيازات الوصول تتماشى مع السياسات."
+                    }
+                },
+                {
+                    id: 99,
+                    question: "Establishing data ownership is an important first step for which of the following processes? Choose the BEST answer.",
+                    options: [
+                        "A) Assigning user access privileges",
+                        "B) Developing organizational security policies",
+                        "C) Creating roles and responsibilities",
+                        "D) Classifying data"
+                    ],
+                    correctAnswer: 3,
+                    explanation: "Establishing data ownership is crucial for effective data classification.",
+                    arabic: {
+                        question: "يعد إنشاء ملكية البيانات خطوة أولية مهمة لأي من العمليات التالية؟ اختر أفضل إجابة.",
+                        options: [
+                            "أ) تعيين امتيازات وصول المستخدم",
+                            "ب) تطوير سياسات الأمن التنظيمية",
+                            "ج) إنشاء الأدوار والمسؤوليات",
+                            "د) تصنيف البيانات"
+                        ],
+                        explanation: "يعد إنشاء ملكية البيانات أمرًا بالغ الأهمية لتصنيف البيانات الفعال."
+                    }
+                },
+                {
+                    id: 100,
+                    question: "Which of the following is MOST critical during the business impact assessment phase of business continuity planning?",
+                    options: [
+                        "A) End-user involvement",
+                        "B) Senior management involvement",
+                        "C) Security administration involvement",
+                        "D) IS auditing involvement"
+                    ],
+                    correctAnswer: 0,
+                    explanation: "End-user involvement is critical during the business impact assessment phase to ensure all potential impacts are accurately identified.",
+                    arabic: {
+                        question: "أي مما يلي هو الأكثر أهمية خلال مرحلة تقييم تأثير الأعمال من تخطيط استمرارية الأعمال؟",
+                        options: [
+                            "أ) مشاركة المستخدم النهائي",
+                            "ب) مشاركة الإدارة العليا",
+                            "ج) مشاركة إدارة الأمن",
+                            "د) مشاركة تدقيق نظم المعلومات"
+                        ],
+                        explanation: "مشاركة المستخدم النهائي بالغة الأهمية خلال مرحلة تقييم تأثير الأعمال لضمان تحديد جميع التأثيرات المحتملة بدقة."
+                    }
+                }
+            ]
+        };
+
+        // تهيئة المتغيرات
+        let currentQuestion = 0;
+        let userAnswers = new Array(examData.questions.length).fill(null);
+        let score = 0;
+        let timeLeft = examData.timeLimit;
+        let timerInterval;
+        let isPaused = false;
+        let pauseUsed = false;
+        let startTime = new Date();
+        let endTime;
+
+        // تهيئة واجهة المستخدم
+        function initExam() {
+            renderQuestions();
+            updateNavigation();
+            startTimer();
+        }
+
+        // عرض الأسئلة
+        function renderQuestions() {
+            const container = document.getElementById('questionsContainer');
+            container.innerHTML = '';
+            
+            examData.questions.forEach((q, index) => {
+                const isActive = index === currentQuestion;
+                const userAnswer = userAnswers[index];
+                const isAnswered = userAnswer !== null;
+                const isCorrect = isAnswered && userAnswer === q.correctAnswer;
+                
+                let feedbackClass = '';
+                let feedbackText = '';
+                if (isAnswered) {
+                    feedbackClass = isCorrect ? 'feedback-correct' : 'feedback-incorrect';
+                    feedbackText = isCorrect ? '✅ إجابة صحيحة!' : '❌ إجابة خاطئة!';
+                }
+
+                const questionHTML = `
+                    <div class="question-card ${isActive ? 'active' : ''}" id="q${index}">
+                        <div class="question-number">${index + 1}</div>
+                        <div class="question-text">${q.question}</div>
+                        
+                        <button class="translate-btn" onclick="toggleTranslation(${index})">
+                            🌐 ترجمة السؤال
+                        </button>
+                        
+                        <div class="arabic-text" id="arabic${index}">
+                            <strong>${q.arabic.question}</strong><br><br>
+                            ${q.arabic.options.map((opt, i) => `${opt}`).join('<br>')}
+                        </div>
+                        
+                        <div class="options">
+                            ${q.options.map((option, optIndex) => {
+                                let optionClass = 'option';
+                                if (userAnswer === optIndex) {
+                                    optionClass += ' selected';
+                                    if (isAnswered) {
+                                        optionClass += optIndex === q.correctAnswer ? ' correct' : ' incorrect';
+                                    }
+                                }
+                                return `
+                                    <div class="${optionClass}" onclick="selectAnswer(${index}, ${optIndex})">
+                                        <input type="radio" name="q${index}" ${userAnswer === optIndex ? 'checked' : ''} disabled>
+                                        ${option}
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                        
+                        ${isAnswered ? `
+                            <div class="answer-feedback show ${feedbackClass}">
+                                <strong>${feedbackText}</strong>
+                                <div class="explanation">
+                                    <strong>الشرح:</strong> ${q.explanation}<br><br>
+                                    <strong>الشرح بالعربية:</strong> ${q.arabic.explanation}
+                                </div>
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+                container.innerHTML += questionHTML;
+            });
+            
+            // التمرير للسؤال الحالي
+            document.getElementById(`q${currentQuestion}`).scrollIntoView({behavior: 'smooth'});
+        }
+
+        // اختيار إجابة
+        function selectAnswer(qIndex, answerIndex) {
+            if (userAnswers[qIndex] !== null) return; // منع التعديل بعد الإجابة
+            
+            userAnswers[qIndex] = answerIndex;
+            renderQuestions();
+            
+            // إظهار التغذية الراجعة تلقائياً
+            const feedback = document.querySelector(`#q${qIndex} .answer-feedback`);
+            if (feedback) {
+                feedback.classList.add('show');
+            }
+        }
+
+        // تبديل الترجمة
+        function toggleTranslation(qIndex) {
+            const arabicDiv = document.getElementById(`arabic${qIndex}`);
+            arabicDiv.classList.toggle('show');
+        }
+
+        // المؤقت
+        function startTimer() {
+            updateTimerDisplay();
+            timerInterval = setInterval(() => {
+                if (!isPaused) {
+                    timeLeft--;
+                    updateTimerDisplay();
+                    
+                    if (timeLeft <= 0) {
+                        clearInterval(timerInterval);
+                        submitExam();
+                    }
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const hours = Math.floor(timeLeft / 3600);
+            const minutes = Math.floor((timeLeft % 3600) / 60);
+            const seconds = timeLeft % 60;
+            
+            document.getElementById('timer').textContent = 
+                `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+
+        // إيقاف المؤقت
+        document.getElementById('pauseBtn').addEventListener('click', () => {
+            if (pauseUsed) {
+                alert('لقد استخدمت إمكانية الإيقاف مرة واحدة فقط في الساعة.');
+                return;
+            }
+            
+            isPaused = true;
+            pauseUsed = true;
+            document.getElementById('pauseBtn').disabled = true;
+            document.getElementById('resumeBtn').disabled = false;
+            alert('تم إيقاف المؤقت. يمكنك استئناف الامتحان خلال ساعة.');
+            
+            // تفعيل زر الاستئناف بعد ساعة
+            setTimeout(() => {
+                if (isPaused) {
+                    document.getElementById('resumeBtn').disabled = false;
+                }
+            }, 60 * 60 * 1000);
+        });
+
+        // استئناف المؤقت
+        document.getElementById('resumeBtn').addEventListener('click', () => {
+            isPaused = false;
+            document.getElementById('pauseBtn').disabled = false;
+            document.getElementById('resumeBtn').disabled = true;
+        });
+
+        // التنقل بين الأسئلة
+        document.getElementById('prevBtn').addEventListener('click', () => {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                renderQuestions();
+                updateNavigation();
+            }
+        });
+
+        document.getElementById('nextBtn').addEventListener('click', () => {
+            if (currentQuestion < examData.questions.length - 1) {
+                currentQuestion++;
+                renderQuestions();
+                updateNavigation();
+            }
+        });
+
+        function updateNavigation() {
+            document.getElementById('prevBtn').disabled = currentQuestion === 0;
+            document.getElementById('nextBtn').disabled = currentQuestion === examData.questions.length - 1;
+        }
+
+        // إنهاء الامتحان
+        document.getElementById('submitBtn').addEventListener('click', () => {
+            const unanswered = userAnswers.filter(a => a === null).length;
+            if (unanswered > 0) {
+                if (!confirm(`لديك ${unanswered} سؤال غير مجاب. هل تريد إنهاء الامتحان الآن؟`)) {
+                    return;
+                }
+            }
+            submitExam();
+        });
+
+        function submitExam() {
+            clearInterval(timerInterval);
+            endTime = new Date();
+            
+            // حساب النتيجة
+            let correct = 0;
+            let incorrect = 0;
+            let unanswered = 0;
+            
+            userAnswers.forEach((answer, index) => {
+                if (answer === null) {
+                    unanswered++;
+                } else if (answer === examData.questions[index].correctAnswer) {
+                    correct++;
+                } else {
+                    incorrect++;
+                }
+            });
+            
+            score = Math.round((correct / examData.questions.length) * 100);
+            
+            // عرض النتائج
+            const results = document.getElementById('resultsContainer');
+            const finalScore = document.getElementById('finalScore');
+            const passFailText = document.getElementById('passFailText');
+            const progressFill = document.getElementById('progressFill');
+            
+            finalScore.textContent = `${score}%`;
+            finalScore.className = `score ${score >= examData.passMark ? 'pass' : 'fail'}`;
+            
+            if (score >= examData.passMark) {
+                passFailText.textContent = '🎉 مبروك! لقد نجحت في الامتحان!';
+                passFailText.style.color = '#4caf50';
+            } else {
+                passFailText.textContent = '⚠️ للأسف، لم تحقق درجة النجاح. حاول مرة أخرى!';
+                passFailText.style.color = '#f44336';
+            }
+            
+            document.getElementById('correctCount').textContent = correct;
+            document.getElementById('incorrectCount').textContent = incorrect;
+            document.getElementById('unansweredCount').textContent = unanswered;
+            
+            // حساب الوقت المستغرق
+            const timeTaken = Math.floor((endTime - startTime) / 1000);
+            const hours = Math.floor(timeTaken / 3600);
+            const minutes = Math.floor((timeTaken % 3600) / 60);
+            const seconds = timeTaken % 60;
+            document.getElementById('timeTaken').textContent = 
+                `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            
+            // إظهار شريط التقدم
+            setTimeout(() => {
+                progressFill.style.width = `${score}%`;
+            }, 100);
+            
+            results.classList.add('show');
+            results.scrollIntoView({behavior: 'smooth'});
+        }
+
+        // بدء الامتحان عند تحميل الصفحة
+        window.onload = initExam;
+    </script>
+</body>
+</html>
